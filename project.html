@@ -266,6 +266,25 @@
     .btn-pixel:active { box-shadow: 0px 0px 0px rgba(0,0,0,1); transform: translate(4px, 4px); background-color: #111; }
 
     .yt-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; }
+    /* === v2 블록 렌더 (index.html / project.html 동일) === */
+    .post-quote { border-left: 4px solid var(--gold); padding: 2px 0 2px 16px; }
+    .post-callout { display: flex; gap: 12px; align-items: flex-start; background: var(--bg-deep); border: 2px solid var(--win-border); padding: 14px 16px; box-shadow: 3px 3px 0 var(--shadow-color); }
+    .post-callout-emoji { font-size: 1.35rem; line-height: 1.6; flex-shrink: 0; }
+    .post-callout-body { flex: 1; min-width: 0; }
+    .post-divider { border: none; border-top: 2px dashed var(--win-border); margin: 28px 0; }
+    .post-code { position: relative; background: var(--terminal-bg); border: 2px solid var(--win-border); box-shadow: 3px 3px 0 var(--shadow-color); }
+    .post-code pre { margin: 0; padding: 16px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; color: var(--terminal-green); font-family: Consolas, 'Courier New', 'Gowun Dodum', monospace; font-size: 0.92rem; line-height: 1.55; }
+    .post-code-lang { position: absolute; top: 4px; right: 8px; font-family: 'Press Start 2P', 'Gowun Dodum', sans-serif; font-size: 0.5rem; color: var(--terminal-green); opacity: 0.7; }
+    .post-toggle > summary { cursor: pointer; list-style: none; font-weight: bold; }
+    .post-toggle > summary::-webkit-details-marker { display: none; }
+    .post-toggle > summary::before { content: "▶"; display: inline-block; width: 1.4em; font-size: 0.75em; color: var(--gold); transition: transform 0.15s; }
+    .post-toggle[open] > summary::before { transform: rotate(90deg); }
+    .post-toggle-body { padding: 6px 0 0 1.4em; }
+    .todo-list .todo-item { display: flex; gap: 8px; align-items: flex-start; }
+    .todo-list .todo-box { color: var(--gold); flex-shrink: 0; }
+    .todo-list .todo-item.done .todo-text { text-decoration: line-through; opacity: 0.6; }
+    .text-gray-300 code, .text-gray-400 code { font-family: Consolas, 'Courier New', 'Gowun Dodum', monospace; font-size: 0.88em; background: var(--bg-deep); border: 1px solid var(--win-border); padding: 0 4px; border-radius: 2px; }
+    .text-gray-300 mark, .text-gray-400 mark { background: rgba(250, 204, 21, 0.45); color: inherit; padding: 0 2px; }
     .yt-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
     .video-card { background-color: var(--win-bg); border: 3px solid var(--win-border); box-shadow: 4px 4px 0 var(--shadow-color); overflow: hidden; transition: border-color 0.3s; }
     .video-card:hover { border-color: var(--win-highlight); }
@@ -572,6 +591,79 @@
     .image-dropzone { border: 2px dashed var(--win-border); border-radius: 2px; padding: 20px; text-align: center; color: var(--text-secondary); margin-top: 8px; cursor: pointer; }
     .image-dropzone.over { border-color: var(--gold); color: var(--gold); }
     .image-dropzone.busy { opacity: 0.6; pointer-events: none; }
+    /* === Editor v2 (노션식) === */
+    .bx-editor { position: relative; padding-left: 52px; outline: none; }
+    .bx-row { position: relative; padding: 3px 6px; margin: 0 -6px 4px; border-radius: 3px; transition: background-color 0.1s; }
+    .bx-row.selected { background: rgba(59, 130, 246, 0.16); box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.55); }
+    .bx-row.dragging { opacity: 0.4; }
+    .bx-gutter { position: absolute; left: -50px; top: 4px; display: flex; gap: 1px; opacity: 0; transition: opacity 0.12s; z-index: 5; }
+    .bx-row:hover .bx-gutter, .bx-row.focused .bx-gutter, .bx-row.selected .bx-gutter { opacity: 1; }
+    .bx-gutter button { width: 22px; height: 26px; background: transparent; border: none; border-radius: 3px; color: var(--text-muted); cursor: pointer; font-size: 17px; line-height: 1; padding: 0; }
+    .bx-gutter button:hover { background: var(--bg-overlay); color: var(--text-primary); }
+    .bx-gutter .bx-handle { cursor: grab; font-size: 13px; letter-spacing: -3px; touch-action: none; }
+    body.bx-dragging, body.bx-dragging * { user-select: none !important; cursor: grabbing !important; }
+    .bx-drop-line { position: absolute; left: 52px; right: 0; height: 3px; background: var(--gold); border-radius: 2px; pointer-events: none; z-index: 6; }
+    .bx-tail { height: 56px; cursor: text; }
+
+    .bx-field { position: relative; outline: none; min-height: 1.6em; white-space: pre-wrap; word-break: break-word; cursor: text; }
+    .bx-field[data-empty="true"]::before { content: attr(data-placeholder); position: absolute; left: 0; top: 0; color: var(--text-muted); opacity: 0.55; pointer-events: none; white-space: nowrap; }
+    .bx-field[data-ph-focus="true"][data-empty="true"]:not(:focus)::before { content: none; }
+    .bx-heading { display: flex; align-items: baseline; gap: 8px; margin: 0; }
+    .bx-heading .bx-field { flex: 1; min-width: 0; }
+    .bx-emoji { background: transparent; border: none; cursor: pointer; padding: 0; font: inherit; line-height: inherit; }
+    .bx-emoji:hover { filter: brightness(1.15); transform: scale(1.08); }
+    .bx-code { padding-top: 6px; }
+    .bx-code .bx-field.bx-code-field { padding: 16px; color: var(--terminal-green); font-family: Consolas, 'Courier New', 'Gowun Dodum', monospace; font-size: 0.92rem; line-height: 1.55; tab-size: 2; }
+    .bx-code .bx-code-lang { background: transparent; border: 1px dashed transparent; cursor: pointer; z-index: 2; }
+    .bx-code .bx-code-lang:hover { border-color: var(--terminal-green); }
+    .bx-toggle-head { display: flex; align-items: flex-start; gap: 6px; }
+    .bx-toggle-head .bx-field { flex: 1; font-weight: bold; }
+    .bx-toggle-btn { background: transparent; border: none; color: var(--gold); cursor: pointer; font-size: 0.75rem; width: 1.4em; padding: 0; line-height: 2.2; }
+    .bx-li-row { display: flex; align-items: baseline; gap: 6px; }
+    .bx-li-row > .bx-field { flex: 1; min-width: 0; }
+    .bx-li-strong { flex-shrink: 0; }
+    .bx-li-strong .bx-field { min-width: 1em; }
+    .bx-check { background: transparent; border: none; cursor: pointer; padding: 0; font-size: 1.1rem; line-height: 1.6; }
+    .bx-caption { font-size: 0.6rem; color: #f1c40f; }
+    .bx-static { cursor: pointer; }
+    .bx-static * { pointer-events: none; }
+    .bx-mini-btn { background: var(--bg-deep); border: 2px solid var(--win-border); color: var(--text-primary); padding: 4px 10px; border-radius: 2px; cursor: pointer; font-size: 0.85rem; }
+    .bx-mini-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .bx-url-input { flex: 1; background: var(--win-bg); border: 2px solid var(--win-border); color: var(--text-primary); padding: 4px 8px; border-radius: 2px; font-size: 0.85rem; outline: none; }
+    .bx-url-input:focus { border-color: var(--gold); }
+
+    .bx-menu-backdrop { position: fixed; inset: 0; z-index: 1300; }
+    .bx-menu { position: fixed; z-index: 1301; min-width: 220px; max-height: 320px; overflow-y: auto; background: var(--win-bg); border: 2px solid var(--win-border); box-shadow: 4px 4px 0 var(--shadow-color); padding: 4px; display: flex; flex-direction: column; }
+    .bx-slash { width: 280px; }
+    .bx-menu-item { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: transparent; border: none; color: var(--text-primary); padding: 6px 8px; border-radius: 2px; cursor: pointer; font-size: 0.9rem; font-family: inherit; }
+    .bx-menu-item:hover:not(:disabled), .bx-menu-item.active { background: var(--bg-overlay); }
+    .bx-menu-item:disabled { opacity: 0.35; cursor: not-allowed; }
+    .bx-menu-item.danger { color: #ef4444; }
+    .bx-menu-item .ic { width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--win-border); border-radius: 2px; font-size: 0.75rem; flex-shrink: 0; background: var(--bg-deep); }
+    .bx-menu-item .lb { flex: 1; }
+    .bx-menu-item .sc { margin-left: auto; color: var(--text-muted); font-size: 0.72rem; font-family: Consolas, monospace; }
+    .bx-menu-empty { padding: 8px; color: var(--text-muted); font-size: 0.85rem; }
+
+    .bx-inline-toolbar button.on { color: var(--gold); background: var(--bg-overlay); }
+    .bx-inline-toolbar .link-input { flex-wrap: wrap; align-items: center; }
+    .bx-link-err { width: 100%; color: #ef4444; font-size: 0.72rem; padding: 2px; }
+    .bx-hint { position: fixed; left: 16px; bottom: 16px; z-index: 1100; background: var(--terminal-bg); color: var(--terminal-green); border: 2px solid var(--win-border); padding: 6px 12px; font-size: 0.8rem; box-shadow: 3px 3px 0 var(--shadow-color); }
+    .bx-banner { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: rgba(250, 204, 21, 0.18); border: 2px solid var(--gold); color: var(--text-primary); padding: 10px 14px; margin-bottom: 20px; font-size: 0.9rem; }
+    .bx-banner span { flex: 1; }
+    .bx-banner button { background: var(--bg-deep); border: 2px solid var(--gold); color: var(--text-primary); padding: 4px 12px; cursor: pointer; font-size: 0.85rem; }
+    .bx-banner button:hover { background: var(--gold); color: var(--text-on-dark); }
+    .bx-meta-head { cursor: pointer; user-select: none; }
+    .bx-meta-summary { flex: 1; margin: 0 12px; color: #9ca3af; font-size: 0.8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; }
+    .bx-panel-note { font-size: 0.78rem; color: var(--text-secondary); margin-top: 12px; line-height: 1.5; }
+    .bx-emoji-pick { background: var(--bg-deep); border: 2px solid var(--win-border); border-radius: 2px; cursor: pointer; font-size: 1.1rem; width: 36px; height: 36px; }
+    .bx-emoji-pick:hover { border-color: var(--gold); }
+    .bx-help-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    .bx-help-table td { padding: 5px 4px; border-bottom: 1px dashed var(--win-border); vertical-align: top; }
+    .bx-help-table kbd { font-family: Consolas, monospace; font-size: 0.75rem; background: var(--bg-deep); border: 1px solid var(--win-border); padding: 1px 5px; border-radius: 2px; white-space: nowrap; }
+    .editor-toolbar button.icon { padding: 6px 9px; font-size: 0.75rem; }
+    .editor-toolbar button.on { background: var(--gold); color: var(--text-on-dark); }
+    .editor-toolbar button.pulse { animation: bxPulse 1.4s ease-in-out infinite; }
+    @keyframes bxPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.7); } 50% { box-shadow: 0 0 0 6px rgba(217, 119, 6, 0); } }
   </style>
 </head>
 <body>
@@ -636,68 +728,87 @@
       return `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())}`;
     }
 
-    // --- HTML sanitizer (index.html과 동일 — 리치 텍스트 블록용) ---
-    // 허용 태그: b, strong, i, em, a (href/target/rel)
+    // --- HTML sanitizer (리치 텍스트 블록용 — index.html / project.html 동일 코드) ---
+    // 허용: b strong i em u s code mark br a(href/target/rel). STRIKE·DEL→S, INS→U.
+    // 위험 태그는 내용째 제거, 블록 경계(div/p/li/h*)는 <br> 로, 그 외는 자식을 보존하는 unwrap.
     function sanitizeRichHtml(html) {
       if (!html) return "";
       const doc = new DOMParser().parseFromString(`<div>${html}</div>`, "text/html");
       const root = doc.body.firstChild;
-      const ALLOWED_TAGS = new Set(["B", "STRONG", "I", "EM", "A"]);
-      const ALLOWED_ATTRS = {
-        A: new Set(["href", "target", "rel"]),
-      };
+      if (!root) return "";
+      const ALLOWED_TAGS = new Set(["B", "STRONG", "I", "EM", "U", "S", "CODE", "MARK", "BR", "A"]);
+      const RENAME = { STRIKE: "S", DEL: "S", INS: "U" };
+      const DROP = new Set(["SCRIPT", "STYLE", "TEMPLATE", "IFRAME", "OBJECT", "EMBED", "NOSCRIPT", "SVG", "MATH", "HEAD", "TITLE", "META", "LINK", "IMG", "VIDEO", "AUDIO", "CANVAS", "INPUT", "TEXTAREA", "SELECT", "BUTTON", "FORM"]);
+      const BLOCKISH = new Set(["DIV", "P", "LI", "H1", "H2", "H3", "H4", "H5", "H6", "BLOCKQUOTE", "PRE", "TR", "UL", "OL", "TABLE", "SECTION", "ARTICLE", "HEADER", "FOOTER"]);
+      const ALLOWED_ATTRS = { A: new Set(["href", "target", "rel"]) };
+
+      function hasContentBefore(node) {
+        let p = node.previousSibling;
+        while (p) {
+          if (p.nodeType === Node.TEXT_NODE ? p.textContent.length > 0 : true) return true;
+          p = p.previousSibling;
+        }
+        return false;
+      }
 
       function walk(node) {
-        const children = Array.from(node.childNodes);
-        for (const child of children) {
-          if (child.nodeType === Node.TEXT_NODE) continue;
-          if (child.nodeType !== Node.ELEMENT_NODE) {
-            child.remove();
-            continue;
+        let child = node.firstChild;
+        while (child) {
+          const next = child.nextSibling;
+          if (child.nodeType === Node.TEXT_NODE) { child = next; continue; }
+          if (child.nodeType !== Node.ELEMENT_NODE) { child.remove(); child = next; continue; }
+          let tag = child.tagName.toUpperCase();
+          if (DROP.has(tag)) { child.remove(); child = next; continue; }
+          if (RENAME[tag]) {
+            const repl = doc.createElement(RENAME[tag]);
+            while (child.firstChild) repl.appendChild(child.firstChild);
+            child.replaceWith(repl);
+            child = repl;
+            tag = repl.tagName;
           }
-          const tag = child.tagName;
           if (!ALLOWED_TAGS.has(tag)) {
-            // 태그 제거하되 자식 텍스트는 보존 (unwrap)
-            const textContent = document.createTextNode(child.textContent);
-            child.replaceWith(textContent);
+            // 진짜 unwrap — 자식 보존 후 자식도 재검사
+            const first = child.firstChild;
+            if (BLOCKISH.has(tag) && hasContentBefore(child)) {
+              node.insertBefore(doc.createElement("br"), child);
+            }
+            while (child.firstChild) node.insertBefore(child.firstChild, child);
+            child.remove();
+            child = first || next;
             continue;
           }
-          // 속성 화이트리스트
           const allowedAttrs = ALLOWED_ATTRS[tag] || new Set();
           for (const attr of Array.from(child.attributes)) {
-            if (!allowedAttrs.has(attr.name.toLowerCase())) {
-              child.removeAttribute(attr.name);
-            }
+            if (!allowedAttrs.has(attr.name.toLowerCase())) child.removeAttribute(attr.name);
           }
           if (tag === "A") {
-            // href는 허용 스킴 화이트리스트 (제어문자/공백 제거 후 판정)
+            // href 스킴 화이트리스트 (제어문자·공백 제거 후 판정 — `java\tscript:` 우회 차단)
             const rawHref = child.getAttribute("href") || "";
             const cleaned = rawHref.replace(/[\u0000-\u001F\u007F\s]/g, "");
             let safe = false;
             if (cleaned.startsWith("#")) {
-              // fragment
-              safe = true;
+              safe = true; // fragment
             } else if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(cleaned)) {
               const scheme = cleaned.match(/^([a-zA-Z][a-zA-Z0-9+.-]*):/)[1].toLowerCase();
               safe = ["http", "https", "mailto", "tel"].includes(scheme);
             } else if (!cleaned.startsWith("//")) {
-              // 상대 경로 (protocol-relative //evil.com 차단)
-              safe = true;
+              safe = true; // 상대 경로 (protocol-relative //evil.com 차단)
             }
-            if (!safe) {
-              child.removeAttribute("href");
-            }
-            // 외부 링크는 rel 보강
-            if (child.getAttribute("target") === "_blank") {
-              child.setAttribute("rel", "noopener noreferrer");
-            }
+            if (!safe) child.removeAttribute("href");
+            if (child.getAttribute("target") === "_blank") child.setAttribute("rel", "noopener noreferrer");
+            else child.removeAttribute("target");
           }
           walk(child);
+          child = next;
         }
       }
 
       walk(root);
-      return root.innerHTML;
+      let out = root.innerHTML;
+      out = out.replace(/(<br>\s*){3,}/gi, "<br><br>");
+      out = out.replace(/^(\s*<br>)+/i, "");
+      out = out.replace(/(<br>\s*)+$/i, "");
+      return out;
     }
 
     // href 스킴 화이트리스트 (index.html과 동일)
@@ -739,7 +850,18 @@
 
     // --- Block renderers (index.html과 동일 — 7 types, read-only) ---
 
+    // --- 빈 리치 텍스트 판정 (<br>, &nbsp;, ZWSP 만 있으면 빈 값) ---
+    function isBlankHtml(html) {
+      if (!html) return true;
+      return String(html)
+        .replace(/<br\s*\/?>/gi, "")
+        .replace(/&nbsp;| |​/g, "")
+        .replace(/<[^>]*>/g, "")
+        .trim() === "";
+    }
+
     function TextBlock({ block }) {
+      if (isBlankHtml(block.html)) return null; // 빈 문단은 그리지 않음
       const safeHtml = sanitizeRichHtml(block.html);
       return (
         <p
@@ -750,10 +872,13 @@
     }
 
     function HeadingBlock({ block }) {
-      const sizeClass = block.level === 2
+      const level = block.level === 2 ? 2 : block.level === 4 ? 4 : 3;
+      const sizeClass = level === 2
         ? "pixel-font text-xl md:text-2xl rpg-title"
-        : "pixel-font text-lg text-yellow-300 mt-6 mb-2";
-      const Tag = block.level === 2 ? "h2" : "h3";
+        : level === 4
+          ? "pixel-font text-base text-yellow-300 mt-5 mb-2"
+          : "pixel-font text-lg text-yellow-300 mt-6 mb-2";
+      const Tag = level === 2 ? "h2" : level === 4 ? "h4" : "h3";
       return (
         <Tag className={sizeClass}>
           {block.emoji && <span>{block.emoji} </span>}
@@ -763,13 +888,15 @@
     }
 
     function ListBlock({ block }) {
-      const listClass = block.style === "decimal" ? "list-decimal" : "list-disc";
+      const isTodo = block.style === "todo";
+      const listClass = block.style === "decimal" ? "list-decimal" : isTodo ? "list-none todo-list" : "list-disc";
       const mb = block.marginBottom || "mb-6";
       const spaceY = block.spaceY !== undefined ? block.spaceY : "space-y-2";
-      const ulClass = `${listClass} pl-6 ${mb} ${spaceY} text-lg text-gray-300`.replace(/\s+/g, " ").trim();
+      const ulClass = `${listClass} ${isTodo ? "pl-1" : "pl-6"} ${mb} ${spaceY} text-lg text-gray-300`.replace(/\s+/g, " ").trim();
+      const Tag = block.style === "decimal" ? "ol" : "ul";
       return (
-        <ul className={ulClass}>
-          {block.items.map((item, i) => {
+        <Tag className={ulClass}>
+          {(block.items || []).map((item, i) => {
             if (item.note) {
               const noteHtml = sanitizeRichHtml(item.text || "");
               return (
@@ -782,6 +909,17 @@
             }
             const strongHtml = sanitizeRichHtml(item.strong || "");
             const textHtml = sanitizeRichHtml(item.text || "");
+            if (isTodo) {
+              return (
+                <li key={i} className={"todo-item" + (item.checked ? " done" : "")}>
+                  <span className="todo-box" aria-hidden="true">{item.checked ? "☑" : "☐"}</span>
+                  <span className="todo-text">
+                    {item.strong && <strong className="text-white" dangerouslySetInnerHTML={{ __html: strongHtml }} />}
+                    <span dangerouslySetInnerHTML={{ __html: textHtml }} />
+                  </span>
+                </li>
+              );
+            }
             return (
               <li key={i}>
                 {item.strong && (
@@ -794,7 +932,58 @@
               </li>
             );
           })}
-        </ul>
+        </Tag>
+      );
+    }
+
+    // --- v2 신규 블록 (quote / callout / divider / code / toggle) ---
+    // XSS 경계: html 필드는 sanitizeRichHtml 경유, emoji·lang·text 는 텍스트 노드로만.
+    function QuoteBlock({ block }) {
+      return (
+        <blockquote
+          className="post-quote mb-6 text-lg leading-relaxed text-gray-300"
+          dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(block.html) }}
+        />
+      );
+    }
+
+    function CalloutBlock({ block }) {
+      return (
+        <div className="post-callout mb-6">
+          <span className="post-callout-emoji">{block.emoji || "💡"}</span>
+          <div
+            className="post-callout-body text-lg leading-relaxed text-gray-300"
+            dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(block.html) }}
+          />
+        </div>
+      );
+    }
+
+    function DividerBlock() {
+      return <hr className="post-divider" />;
+    }
+
+    function CodeBlock({ block }) {
+      return (
+        <div className="post-code mb-6">
+          {block.lang && <span className="post-code-lang">{block.lang}</span>}
+          <pre><code>{block.text || ""}</code></pre>
+        </div>
+      );
+    }
+
+    function ToggleBlock({ block }) {
+      return (
+        <details className="post-toggle mb-6">
+          <summary
+            className="text-lg text-gray-300"
+            dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(block.summary) || "&nbsp;" }}
+          />
+          <div
+            className="post-toggle-body text-lg leading-relaxed text-gray-300"
+            dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(block.html) }}
+          />
+        </details>
       );
     }
 
@@ -941,6 +1130,11 @@
         case "youtube":  return <YoutubeBlock block={block} />;
         case "button":   return <ButtonBlock block={block} />;
         case "cardgrid": return <CardGridBlock block={block} />;
+        case "quote":    return <QuoteBlock block={block} />;
+        case "callout":  return <CalloutBlock block={block} />;
+        case "divider":  return <DividerBlock block={block} />;
+        case "code":     return <CodeBlock block={block} />;
+        case "toggle":   return <ToggleBlock block={block} />;
         default:
           console.warn("Unknown block type:", block.type);
           return null;
@@ -1050,7 +1244,12 @@
       );
     }
 
-    // --- Block factory (index.html과 동일 — 스키마 100% 호환) ---
+    // =====================================================================
+    // === Editor v2 (노션식 글쓰기) ===
+    // 설계: docs/superpowers/specs/2026-12-01-project-log-editor-v2-design.md (rev.2 §7 우선)
+    // =====================================================================
+
+    // --- id / 문자열 유틸 ---
     function newBlockId() {
       if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
         try {
@@ -1061,22 +1260,57 @@
       }
       return "b_" + Math.random().toString(36).slice(2, 9) + Date.now().toString(36);
     }
-    function createEmptyBlock(type) {
-      const id = newBlockId();
+    function newItemKey() {
+      return "k" + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+    }
+    function escapeHtml(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function textToHtml(t) { return escapeHtml(t).replace(/\n/g, "<br>"); }
+    function htmlToText(html) {
+      if (!html) return "";
+      const doc = new DOMParser().parseFromString(
+        `<div>${String(html).replace(/<br\s*\/?>/gi, "\n")}</div>`, "text/html"
+      );
+      return (doc.body.textContent || "").replace(/​/g, "");
+    }
+    function cleanRich(raw) {
+      const v = sanitizeRichHtml(raw || "");
+      return isBlankHtml(v) ? "" : v;
+    }
+    function joinHtml(a, b) {
+      if (isBlankHtml(a)) return b || "";
+      if (isBlankHtml(b)) return a || "";
+      return a + "<br>" + b;
+    }
+
+    // --- 블록 타입 메타 ---
+    const MERGEABLE_TYPES = new Set(["text", "heading", "quote", "callout"]);
+    const CONVERTIBLE_TYPES = new Set(["text", "heading", "quote", "callout", "toggle", "code", "list"]);
+    const SETTINGS_TYPES = new Set(["image", "youtube", "button", "cardgrid", "heading", "list", "callout", "code"]);
+
+    function mkItem(style, html) {
+      return style === "todo" ? { _k: newItemKey(), text: html || "", checked: false } : { _k: newItemKey(), text: html || "" };
+    }
+
+    function createEmptyBlock(type, opt = {}) {
+      const id = opt.id || newBlockId();
       switch (type) {
-        case "text":
-          return { id, type: "text", html: "새 문단을 입력하세요." };
-        case "heading":
-          return { id, type: "heading", level: 3, text: "새 제목", emoji: null };
-        case "list":
-          return { id, type: "list", style: "disc", items: [{ strong: "", text: "새 항목" }] };
-        case "image":
-          return { id, type: "image", url: "", alt: "", caption: "", width: null };
+        case "text":    return { id, type: "text", html: opt.html || "" };
+        case "heading": return { id, type: "heading", level: opt.level || 2, text: opt.text || "", emoji: null };
+        case "list":    return { id, type: "list", style: opt.style || "disc", items: [mkItem(opt.style, opt.html)] };
+        case "quote":   return { id, type: "quote", html: opt.html || "" };
+        case "callout": return { id, type: "callout", emoji: "💡", html: opt.html || "" };
+        case "divider": return { id, type: "divider" };
+        case "code":    return { id, type: "code", text: opt.text || "", lang: "" };
+        case "toggle":  return { id, type: "toggle", summary: opt.html || "", html: "" };
+        case "image":   return { id, type: "image", url: "", alt: "", caption: "", width: null };
         case "youtube":
           return {
             id, type: "youtube",
             mediaKind: "video",
-            videoId: "", start: null, title: "",
+            videoId: opt.videoId || "", start: null, title: "",
             imageUrl: "", imageAlt: "", imageCaption: "",
           };
         case "button":
@@ -1094,242 +1328,658 @@
       }
     }
 
-    // --- BlockTypePicker (index.html 패턴) ---
-    const BLOCK_TYPES = [
-      { type: "text",     label: "Text",     emoji: "📝" },
-      { type: "heading",  label: "Heading",  emoji: "🔤" },
-      { type: "list",     label: "List",     emoji: "📋" },
-      { type: "image",    label: "Image",    emoji: "🖼" },
-      { type: "youtube",  label: "Media",    emoji: "🎞" },
-      { type: "button",   label: "Button",   emoji: "🔘" },
-      { type: "cardgrid", label: "Card Grid", emoji: "▦" },
-    ];
-    function BlockTypePicker({ onPick, onCancel }) {
-      React.useEffect(() => {
-        const onKey = (e) => { if (e.key === "Escape") onCancel(); };
-        document.addEventListener("keydown", onKey);
-        return () => document.removeEventListener("keydown", onKey);
-      }, [onCancel]);
-      return (
-        <div className="block-type-picker-backdrop" onClick={(e) => { if (e.target === e.currentTarget) onCancel(); }}>
-          <div className="block-type-picker">
-            <div className="title">블록 타입 선택</div>
-            <div className="grid">
-              {BLOCK_TYPES.map(bt => (
-                <button key={bt.type} onClick={() => onPick(bt.type)}>
-                  <span className="emoji">{bt.emoji}</span>
-                  <span>{bt.label}</span>
-                </button>
-              ))}
-            </div>
-            <button className="cancel" onClick={onCancel}>취소</button>
-          </div>
-        </div>
-      );
+    // 로드 정규화: id 없음/중복 재발급, 목록 항목 _k 부여 (dirty 아님)
+    function normalizeBlocks(blocks) {
+      const seen = new Set();
+      return (Array.isArray(blocks) ? blocks : []).filter(b => b && typeof b === "object").map(b => {
+        let id = typeof b.id === "string" && b.id ? b.id : null;
+        if (!id || seen.has(id)) id = newBlockId();
+        seen.add(id);
+        const nb = { ...b, id };
+        if (nb.type === "list") {
+          nb.items = (Array.isArray(nb.items) ? nb.items : []).map(it => ({ ...it, _k: it._k || newItemKey() }));
+          if (!nb.items.length) nb.items = [mkItem(nb.style, "")];
+        }
+        return nb;
+      });
     }
 
-    // --- BlockInsertGap ---
-    function BlockInsertGap({ onInsert }) {
-      return (
-        <div className="block-insert-gap">
-          <button onClick={onInsert} title="블록 추가">+</button>
-        </div>
-      );
+    // 저장 payload: 업로드 중 블록 제외, _ 접두 키 제거, 빈 리치 값 ""
+    const RICH_FIELDS = { text: ["html"], quote: ["html"], callout: ["html"], toggle: ["summary", "html"] };
+    function stripPrivate(o) {
+      const out = {};
+      Object.keys(o).forEach(k => { if (k.charAt(0) !== "_") out[k] = o[k]; });
+      return out;
+    }
+    function stripForSave(blocks) {
+      return (blocks || []).filter(b => !b._uploading).map(b => {
+        const nb = stripPrivate(b);
+        (RICH_FIELDS[nb.type] || []).forEach(f => { if (isBlankHtml(nb[f])) nb[f] = ""; });
+        if (nb.type === "list") nb.items = (nb.items || []).map(stripPrivate);
+        return nb;
+      });
     }
 
-    // --- BlockEditWrapper (index.html 단순화판 — 드래그 대신 ↑/↓ 버튼) ---
-    function BlockEditWrapper({ index, lastIndex, onMoveUp, onMoveDown, onDelete, onSettings, children }) {
-      const handleDelete = () => {
-        if (window.confirm("이 블록을 삭제할까요?")) onDelete();
-      };
-      return (
-        <div className="block-edit-wrap">
-          <div className="block-mini-toolbar">
-            <button onClick={onMoveUp} disabled={index === 0} title="위로">↑</button>
-            <button onClick={onMoveDown} disabled={index === lastIndex} title="아래로">↓</button>
-            <span className="separator" />
-            <button onClick={onSettings} title="설정">⚙</button>
-            <button onClick={handleDelete} title="삭제">🗑</button>
-          </div>
-          {children}
-        </div>
-      );
+    // --- 순수 블록 연산 (id 기반) ---
+    const Ops = {
+      index(bs, id) { return bs.findIndex(b => b.id === id); },
+      update(bs, id, fn) {
+        const i = bs.findIndex(b => b.id === id);
+        if (i < 0) return bs;
+        const nb = fn(bs[i]);
+        if (nb === bs[i]) return bs;
+        const out = bs.slice();
+        out[i] = nb;
+        return out;
+      },
+      replace(bs, id, arr) {
+        const i = bs.findIndex(b => b.id === id);
+        if (i < 0) return bs;
+        return [...bs.slice(0, i), ...arr, ...bs.slice(i + 1)];
+      },
+      insertAfter(bs, id, arr) {
+        if (id == null) return [...arr, ...bs];
+        const i = bs.findIndex(b => b.id === id);
+        if (i < 0) return [...bs, ...arr];
+        return [...bs.slice(0, i + 1), ...arr, ...bs.slice(i + 1)];
+      },
+      insertBefore(bs, id, arr) {
+        const i = bs.findIndex(b => b.id === id);
+        if (i < 0) return [...arr, ...bs];
+        return [...bs.slice(0, i), ...arr, ...bs.slice(i)];
+      },
+      remove(bs, id) {
+        const i = bs.findIndex(b => b.id === id);
+        if (i < 0) return bs;
+        return [...bs.slice(0, i), ...bs.slice(i + 1)];
+      },
+      // to = 원래 배열 기준 삽입 위치 (0..length)
+      move(bs, id, to) {
+        const i = bs.findIndex(b => b.id === id);
+        if (i < 0 || to === i || to === i + 1) return bs;
+        const out = bs.slice();
+        const [b] = out.splice(i, 1);
+        out.splice(to > i ? to - 1 : to, 0, b);
+        return out;
+      },
+    };
+
+    // --- 내용 변환 ---
+    function itemHtml(it) {
+      return it.strong ? `<strong>${it.strong}</strong> ${it.text || ""}` : (it.text || "");
+    }
+    function foldStrong(it) {
+      if (!it.strong) return it;
+      const { strong, ...rest } = it;
+      return { ...rest, text: itemHtml(it) };
+    }
+    function richHtmlOf(b) {
+      switch (b.type) {
+        case "text": case "quote": case "callout": return b.html || "";
+        case "heading": return escapeHtml(b.text || "");
+        case "toggle": return joinHtml(b.summary || "", b.html || "");
+        case "code": return textToHtml(b.text || "");
+        case "list": return (b.items || []).map(itemHtml).filter(h => !isBlankHtml(h)).join("<br>");
+        default: return "";
+      }
+    }
+    function convertBlock(b, to, opt = {}) {
+      if (to === "list") {
+        const style = opt.style || "disc";
+        if (b.type === "list") {
+          return {
+            ...b, style,
+            items: b.items.map(it => {
+              if (style === "todo") return { ...it, checked: !!it.checked };
+              const { checked, ...rest } = it;
+              return rest;
+            }),
+          };
+        }
+        return { id: b.id, type: "list", style, items: [mkItem(style, richHtmlOf(b))] };
+      }
+      const html = richHtmlOf(b);
+      switch (to) {
+        case "text":    return { id: b.id, type: "text", html };
+        case "quote":   return { id: b.id, type: "quote", html };
+        case "callout": return { id: b.id, type: "callout", emoji: b.emoji || "💡", html };
+        case "heading":
+          return {
+            id: b.id, type: "heading", level: opt.level || 2,
+            text: htmlToText(html).replace(/\s*\n\s*/g, " "),
+            emoji: b.type === "heading" ? b.emoji : null,
+          };
+        case "toggle":  return { id: b.id, type: "toggle", summary: html, html: "" };
+        case "code":    return { id: b.id, type: "code", text: htmlToText(html), lang: b.lang || "" };
+        default: return b;
+      }
     }
 
-    // --- Inline contentEditable block editors (index.html과 동일) ---
-
-    function EditableTextBlock({ block, onChange }) {
-      const ref = React.useRef(null);
-
-      React.useEffect(() => {
-        if (ref.current && ref.current.innerHTML !== block.html) {
-          ref.current.innerHTML = block.html || "";
+    // --- 필드 키: "blockId:field" 또는 "blockId:item:_k" ---
+    function fieldsOf(b) {
+      switch (b.type) {
+        case "text": case "quote": case "callout": return [`${b.id}:html`];
+        case "heading": case "code": return [`${b.id}:text`];
+        case "toggle": return [`${b.id}:summary`, `${b.id}:html`];
+        case "list": return (b.items || []).map(it => `${b.id}:item:${it._k}`);
+        case "image": return b.url ? [`${b.id}:caption`] : [];
+        default: return [];
+      }
+    }
+    function parseFieldKey(k) {
+      const parts = String(k).split(":");
+      return parts[1] === "item"
+        ? { blockId: parts[0], field: parts[3] || "text", itemKey: parts[2] }
+        : { blockId: parts[0], field: parts[1], itemKey: null };
+    }
+    function navStops(blocks) {
+      const out = [];
+      blocks.forEach(b => {
+        const ks = fieldsOf(b);
+        if (ks.length) ks.forEach(k => out.push({ blockId: b.id, key: k }));
+        else out.push({ blockId: b.id, key: null });
+      });
+      return out;
+    }
+    function setFieldValue(blocks, meta, value) {
+      return Ops.update(blocks, meta.blockId, b => {
+        if (meta.itemKey) {
+          if (b.type !== "list") return b;
+          let changed = false;
+          const items = b.items.map(it => {
+            if (it._k !== meta.itemKey) return it;
+            const f = meta.field || "text";
+            if (it[f] === value) return it;
+            changed = true;
+            return { ...it, [f]: value };
+          });
+          return changed ? { ...b, items } : b;
         }
-      }, [block.html]);
-
-      const handleBlur = () => {
-        const raw = ref.current.innerHTML;
-        const clean = sanitizeRichHtml(raw);
-        if (clean !== block.html) {
-          onChange({ ...block, html: clean });
-        }
-      };
-
-      return (
-        <p
-          ref={ref}
-          className="text-lg leading-relaxed text-gray-300 mb-4"
-          contentEditable="true"
-          suppressContentEditableWarning
-          onBlur={handleBlur}
-        />
-      );
+        if (b[meta.field] === value) return b;
+        return { ...b, [meta.field]: value };
+      });
     }
 
-    function EditableHeadingBlock({ block, onChange }) {
-      const ref = React.useRef(null);
-      React.useEffect(() => {
-        if (ref.current && ref.current.textContent !== block.text) {
-          ref.current.textContent = block.text || "";
-        }
-      }, [block.text]);
-
-      const handleBlur = () => {
-        const text = ref.current.textContent || "";
-        if (text !== block.text) onChange({ ...block, text });
-      };
-
-      const Tag = block.level === 2 ? "h2" : "h3";
-      const cls = block.level === 2
-        ? "pixel-font rpg-title text-2xl mb-4"
-        : "pixel-font text-yellow-300 text-xl mb-3";
-      return (
-        <Tag className={cls}>
-          {block.emoji && <span className="mr-2">{block.emoji}</span>}
-          <span
-            ref={ref}
-            contentEditable="true"
-            suppressContentEditableWarning
-            onBlur={handleBlur}
-          />
-        </Tag>
-      );
+    // --- 캐럿 유틸 ---
+    function getSelRange(el) {
+      const s = document.getSelection();
+      if (!s || !s.rangeCount) return null;
+      const r = s.getRangeAt(0);
+      return el.contains(r.startContainer) && el.contains(r.endContainer) ? r : null;
+    }
+    function rangeBefore(el, r) {
+      const pre = document.createRange();
+      pre.selectNodeContents(el);
+      pre.setEnd(r.startContainer, r.startOffset);
+      return pre;
+    }
+    function rangeAfter(el, r) {
+      const post = document.createRange();
+      post.selectNodeContents(el);
+      post.setStart(r.endContainer, r.endOffset);
+      return post;
+    }
+    function isCaretAtStart(el) {
+      const r = getSelRange(el);
+      if (!r || !r.collapsed) return false;
+      const frag = rangeBefore(el, r).cloneContents();
+      return frag.textContent.replace(/​/g, "") === "" && !frag.querySelector("br,img");
+    }
+    function isCaretAtEnd(el) {
+      const r = getSelRange(el);
+      if (!r || !r.collapsed) return false;
+      const frag = rangeAfter(el, r).cloneContents();
+      if (frag.textContent.replace(/​/g, "") !== "") return false;
+      const brs = frag.querySelectorAll("br").length;
+      const lc = lastMeaningfulChild(el);
+      const trailing = lc && lc.nodeName === "BR" ? 1 : 0;
+      return brs <= trailing;
+    }
+    // 빈 텍스트 노드(삽입·분할 잔여)를 건너뛴 마지막 자식
+    function lastMeaningfulChild(el) {
+      let n = el.lastChild;
+      while (n && n.nodeType === 3 && n.nodeValue.replace(/​/g, "") === "") n = n.previousSibling;
+      return n;
+    }
+    function caretOffset(el) {
+      const r = getSelRange(el);
+      if (!r) return 0;
+      return rangeBefore(el, r).toString().length;
+    }
+    function offsetToPoint(el, off) {
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      let rem = off;
+      let node = walker.nextNode();
+      let last = null;
+      while (node) {
+        const len = node.nodeValue.length;
+        if (rem <= len) return [node, rem];
+        rem -= len;
+        last = node;
+        node = walker.nextNode();
+      }
+      return last ? [last, last.nodeValue.length] : [el, el.childNodes.length];
+    }
+    function setCaret(el, pos) {
+      if (!el) return;
+      try { el.focus({ preventScroll: true }); } catch (_) { el.focus(); }
+      const s = document.getSelection();
+      const r = document.createRange();
+      if (pos === "start") {
+        r.setStart(el, 0);
+      } else if (typeof pos === "number") {
+        const [n, o] = offsetToPoint(el, pos);
+        r.setStart(n, o);
+      } else {
+        // end — 끝의 단독 <br>(빈 줄 자리표시자) 앞에 둔다
+        const lc = lastMeaningfulChild(el);
+        if (lc && lc.nodeName === "BR" && !(lc.previousSibling && lc.previousSibling.nodeName === "BR")) r.setStartBefore(lc);
+        else { r.selectNodeContents(el); r.collapse(false); }
+      }
+      r.collapse(true);
+      s.removeAllRanges();
+      s.addRange(r);
+      const rect = el.getBoundingClientRect();
+      if (rect.top < 120 || rect.bottom > window.innerHeight - 40) {
+        el.scrollIntoView({ block: "nearest" });
+      }
+    }
+    function caretLineInfo(el) {
+      const r = getSelRange(el);
+      if (!r) return { first: true, last: true };
+      const rects = r.getClientRects();
+      const rect = rects.length ? rects[0] : r.getBoundingClientRect();
+      if (!rect || (rect.top === 0 && rect.bottom === 0)) return { first: true, last: true };
+      const er = el.getBoundingClientRect();
+      const lh = parseFloat(getComputedStyle(el).lineHeight) || 24;
+      return { first: rect.top < er.top + lh * 0.8, last: rect.bottom > er.bottom - lh * 0.8 };
+    }
+    function splitAtCaret(el) {
+      const r = getSelRange(el);
+      if (!r) return [el.innerHTML, ""];
+      if (!r.collapsed) r.deleteContents();
+      const d1 = document.createElement("div");
+      d1.appendChild(rangeBefore(el, r).cloneContents());
+      const d2 = document.createElement("div");
+      d2.appendChild(rangeAfter(el, r).cloneContents());
+      return [d1.innerHTML, d2.innerHTML];
+    }
+    function deleteTextRange(el, start, end) {
+      const [sn, so] = offsetToPoint(el, start);
+      const [en, eo] = offsetToPoint(el, end);
+      const r = document.createRange();
+      r.setStart(sn, so);
+      r.setEnd(en, eo);
+      r.deleteContents();
+      setCaret(el, start);
+    }
+    function insertBrAtCaret(el) {
+      const r = getSelRange(el);
+      if (!r) return;
+      r.deleteContents();
+      const br = document.createElement("br");
+      r.insertNode(br);
+      const post = document.createRange();
+      post.setStartAfter(br);
+      post.setEnd(el, el.childNodes.length);
+      const frag = post.cloneContents();
+      if (frag.textContent === "" && !frag.querySelector("br")) br.after(document.createElement("br"));
+      // insertNode 가 텍스트 노드를 쪼개며 남긴 빈 텍스트 노드 정리
+      Array.from(el.childNodes).forEach(n => { if (n.nodeType === 3 && n.nodeValue === "") n.remove(); });
+      const nr = document.createRange();
+      nr.setStartAfter(br);
+      nr.collapse(true);
+      const s = document.getSelection();
+      s.removeAllRanges();
+      s.addRange(nr);
+    }
+    function insertPlainAtCaret(el, text) {
+      const r = getSelRange(el);
+      if (!r) return;
+      r.deleteContents();
+      const off = caretOffset(el);
+      const tn = document.createTextNode(text);
+      const r2 = getSelRange(el);
+      (r2 || r).insertNode(tn);
+      el.normalize();
+      setCaret(el, off + text.length);
     }
 
-    function EditableInline({ value, rich, onCommit, onEnter, onBackspaceEmpty }) {
-      const ref = React.useRef(null);
-      React.useEffect(() => {
-        if (!ref.current) return;
-        const current = rich ? ref.current.innerHTML : ref.current.textContent;
-        if (current !== value) {
-          if (rich) ref.current.innerHTML = value || "";
-          else ref.current.textContent = value || "";
-        }
-      }, [value, rich]);
-
-      const handleBlur = () => {
-        const raw = rich ? ref.current.innerHTML : ref.current.textContent;
-        const next = rich ? sanitizeRichHtml(raw) : (raw || "");
-        if (next !== value) onCommit(next);
-      };
-      const handleKey = (e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          ref.current.blur();
-          if (onEnter) onEnter();
-        }
-        if (e.key === "Backspace") {
-          const raw = rich ? ref.current.innerHTML : ref.current.textContent;
-          const isEmpty = rich
-            ? (!raw || raw.replace(/<br\s*\/?>/gi, "").replace(/&nbsp;/g, "").trim() === "")
-            : !raw;
-          if (isEmpty && onBackspaceEmpty) {
-            e.preventDefault();
-            onBackspaceEmpty();
+    // --- 필드 값 읽기/쓰기 (kind: rich | plain | code) ---
+    function serializeCode(el) {
+      let out = "";
+      const walk = (n) => {
+        n.childNodes.forEach(c => {
+          if (c.nodeType === 3) out += c.nodeValue;
+          else if (c.nodeName === "BR") out += "\n";
+          else if (c.nodeType === 1) {
+            if (/^(DIV|P)$/.test(c.nodeName) && out && !out.endsWith("\n")) out += "\n";
+            walk(c);
           }
-        }
+        });
       };
+      walk(el);
+      out = out.replace(/​/g, "");
+      if (out.endsWith("\n")) out = out.slice(0, -1); // sentinel
+      return out;
+    }
+    function readFieldValue(el, kind) {
+      if (kind === "rich") return cleanRich(el.innerHTML);
+      if (kind === "code") return serializeCode(el);
+      return (el.textContent || "").replace(/​/g, "").replace(/\n/g, " ");
+    }
+    function writeFieldValue(el, kind, v) {
+      if (kind === "rich") el.innerHTML = sanitizeRichHtml(v || "");
+      else if (kind === "code") el.textContent = (v || "") + ((v || "").endsWith("\n") ? "\n" : "");
+      else el.textContent = v || "";
+    }
+
+    // --- 편집 필드 (비제어 contentEditable) ---
+    // 매 렌더: value 가 마지막 커밋 값과 다르고 이 필드의 대기 커밋이 없을 때만 DOM 갱신
+    // (타이핑 중엔 대기 커밋이 있어 건너뜀 → 캐럿 보존. flush+구조연산/undo 가 한 배치여도 동기화됨 — §2.13, §7-12)
+    function EditableField({ fkey, kind, value, className, placeholder, phFocusOnly, ed, style }) {
+      const ref = React.useRef(null);
+      const lastRef = React.useRef(null);
+      const edRef = React.useRef(ed);
+      edRef.current = ed;
+      const meta = React.useMemo(() => ({ ...parseFieldKey(fkey), fkey, kind }), [fkey, kind]);
+      const metaRef = React.useRef(meta);
+      metaRef.current = meta;
+
+      const updateEmpty = React.useCallback(() => {
+        const el = ref.current;
+        if (!el) return;
+        const empty = kind === "rich" ? isBlankHtml(el.innerHTML) : (el.textContent || "").replace(/[​\n]/g, "") === "";
+        el.setAttribute("data-empty", empty ? "true" : "false");
+      }, [kind]);
+
+      React.useLayoutEffect(() => {
+        const el = ref.current;
+        if (!el) return;
+        const v = value || "";
+        if (v !== lastRef.current && !edRef.current.hasPending(fkey)) {
+          writeFieldValue(el, kind, v);
+          lastRef.current = v;
+          updateEmpty();
+        }
+      });
+
+      // 값 캡처 → 커밋 예약 (DOM 을 직접 바꾼 뒤에도 호출)
+      const capture = React.useCallback((nativeEvent) => {
+        const el = ref.current;
+        if (!el) return;
+        const v = readFieldValue(el, kind);
+        lastRef.current = v;
+        updateEmpty();
+        edRef.current.onFieldInput(metaRef.current, el, v, nativeEvent || null);
+      }, [kind, updateEmpty]);
+
+      React.useLayoutEffect(() => {
+        const el = ref.current;
+        if (!el) return;
+        el.__bxCapture = () => capture(null);
+        edRef.current.register(fkey, el);
+        const onBeforeInput = (e) => {
+          const t = e.inputType;
+          if (t === "insertParagraph" || t === "insertLineBreak") {
+            e.preventDefault();
+            edRef.current.onFieldEnter(metaRef.current, el, t === "insertLineBreak");
+          } else if (t === "historyUndo" || t === "historyRedo") {
+            e.preventDefault();
+            edRef.current.onHistory(t === "historyRedo");
+          } else if (t === "insertFromDrop") {
+            e.preventDefault();
+          }
+        };
+        const onCompEnd = () => {
+          // compositionend 직후 DOM 확정 → 슬래시/마크다운 재검사
+          setTimeout(() => capture({ inputType: "compositionEnd", data: null, isComposing: false }), 0);
+        };
+        el.addEventListener("beforeinput", onBeforeInput);
+        el.addEventListener("compositionend", onCompEnd);
+        return () => {
+          el.removeEventListener("beforeinput", onBeforeInput);
+          el.removeEventListener("compositionend", onCompEnd);
+          edRef.current.unregister(fkey, el);
+        };
+      }, [fkey, capture]);
 
       return (
-        <span
+        <div
           ref={ref}
+          className={"bx-field " + (className || "")}
+          style={style}
           contentEditable="true"
           suppressContentEditableWarning
-          onBlur={handleBlur}
-          onKeyDown={handleKey}
+          spellCheck={kind === "code" ? false : undefined}
+          data-fkey={fkey}
+          data-kind={kind}
+          data-placeholder={placeholder || ""}
+          data-ph-focus={phFocusOnly ? "true" : "false"}
+          onInput={(e) => capture(e.nativeEvent)}
+          onKeyDown={(e) => edRef.current.onFieldKeyDown(e, metaRef.current, ref.current)}
+          onPaste={(e) => edRef.current.onFieldPaste(e, metaRef.current, ref.current)}
+          onFocus={() => edRef.current.onFieldFocus(metaRef.current)}
+          onBlur={() => edRef.current.onFieldBlur(metaRef.current)}
+          onDragStart={(e) => e.preventDefault()}
+          onDrop={(e) => edRef.current.onFieldDrop(e, metaRef.current)}
         />
       );
     }
 
-    function EditableListBlock({ block, onChange }) {
-      const updateItem = (i, patch) => {
-        const next = block.items.map((it, idx) => idx === i ? { ...it, ...patch } : it);
-        onChange({ ...block, items: next });
-      };
-      const addItem = (afterIdx) => {
-        const next = block.items.slice();
-        next.splice(afterIdx + 1, 0, { strong: "", text: "" });
-        onChange({ ...block, items: next });
-      };
-      const removeItem = (i) => {
-        if (block.items.length <= 1) return;
-        const next = block.items.filter((_, idx) => idx !== i);
-        onChange({ ...block, items: next });
-      };
+    // --- 블록 본문 (편집용) ---
+    function headingCls(level) {
+      return level === 2
+        ? "pixel-font text-xl md:text-2xl rpg-title"
+        : level === 4
+          ? "pixel-font text-base text-yellow-300"
+          : "pixel-font text-lg text-yellow-300";
+    }
 
-      const ListTag = block.style === "decimal" ? "ol" : "ul";
-      const listCls = block.style === "decimal" ? "list-decimal" : "list-disc";
-      const spaceY = block.spaceY || "space-y-2";
-      const mb = block.marginBottom || "mb-4";
+    function BlockBody({ block, ed }) {
+      const b = block;
+      switch (b.type) {
+        case "text":
+          return (
+            <EditableField fkey={`${b.id}:html`} kind="rich" value={b.html} ed={ed}
+              className="text-lg leading-relaxed text-gray-300"
+              placeholder="'/' 를 입력해 명령 사용" phFocusOnly />
+          );
+        case "heading": {
+          const level = b.level === 2 ? 2 : b.level === 4 ? 4 : 3;
+          return (
+            <div className={"bx-heading " + headingCls(level)}>
+              {b.emoji && (
+                <button className="bx-emoji" onClick={() => ed.openSettings(b.id)} title="이모지 변경">{b.emoji}</button>
+              )}
+              <EditableField fkey={`${b.id}:text`} kind="plain" value={b.text} ed={ed}
+                placeholder={level === 2 ? "제목 1" : level === 3 ? "제목 2" : "제목 3"} />
+            </div>
+          );
+        }
+        case "quote":
+          return (
+            <div className="post-quote">
+              <EditableField fkey={`${b.id}:html`} kind="rich" value={b.html} ed={ed}
+                className="text-lg leading-relaxed text-gray-300" placeholder="인용" />
+            </div>
+          );
+        case "callout":
+          return (
+            <div className="post-callout">
+              <button className="post-callout-emoji bx-emoji" onClick={() => ed.openSettings(b.id)} title="이모지 변경">
+                {b.emoji || "💡"}
+              </button>
+              <EditableField fkey={`${b.id}:html`} kind="rich" value={b.html} ed={ed}
+                className="post-callout-body text-lg leading-relaxed text-gray-300" placeholder="내용을 입력하세요" />
+            </div>
+          );
+        case "toggle":
+          return <ToggleBody block={b} ed={ed} />;
+        case "code":
+          return (
+            <div className="post-code bx-code">
+              <button className="post-code-lang bx-code-lang" onClick={() => ed.openSettings(b.id)} title="언어 표시 변경">
+                {b.lang || "언어"}
+              </button>
+              <EditableField fkey={`${b.id}:text`} kind="code" value={b.text} ed={ed}
+                className="bx-code-field" placeholder="코드" />
+            </div>
+          );
+        case "list":
+          return <ListBody block={b} ed={ed} />;
+        case "image":
+          return <ImageBody block={b} ed={ed} />;
+        case "divider":
+          return <div className="bx-static" onMouseDown={(e) => ed.onStaticMouseDown(e, b.id)}><hr className="post-divider" style={{ margin: "14px 0" }} /></div>;
+        default:
+          return (
+            <div
+              className="bx-static"
+              onMouseDown={(e) => ed.onStaticMouseDown(e, b.id)}
+              onDoubleClick={() => ed.openSettings(b.id)}
+              onClickCapture={(e) => e.preventDefault()}
+              title="더블클릭: 설정"
+            >
+              <Block block={b} />
+            </div>
+          );
+      }
+    }
 
+    function ToggleBody({ block, ed }) {
+      const [open, setOpen] = React.useState(true);
+      const b = block;
       return (
-        <ListTag className={`${listCls} pl-5 ${spaceY} ${mb} text-gray-300`}>
-          {block.items.map((item, i) => {
-            if (item.note) {
+        <div className="bx-toggle">
+          <div className="bx-toggle-head">
+            <button
+              className="bx-toggle-btn"
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => setOpen(o => !o)}
+              aria-label={open ? "접기" : "펼치기"}
+            >{open ? "▼" : "▶"}</button>
+            <EditableField fkey={`${b.id}:summary`} kind="rich" value={b.summary} ed={ed}
+              className="text-lg text-gray-300 bx-toggle-summary" placeholder="토글" />
+          </div>
+          <div
+            className="post-toggle-body"
+            style={open ? undefined : { height: 0, overflow: "hidden", padding: 0 }}
+            onFocusCapture={() => { if (!open) setOpen(true); }}
+          >
+            <EditableField fkey={`${b.id}:html`} kind="rich" value={b.html} ed={ed}
+              className="text-lg leading-relaxed text-gray-300" placeholder="토글 안 내용 (게시 화면에서는 접힌 채로 시작)" />
+          </div>
+        </div>
+      );
+    }
+
+    function ListBody({ block, ed }) {
+      const b = block;
+      const isTodo = b.style === "todo";
+      const Tag = b.style === "decimal" ? "ol" : "ul";
+      const cls = b.style === "decimal" ? "list-decimal pl-6" : isTodo ? "list-none pl-1 todo-list" : "list-disc pl-6";
+      return (
+        <Tag className={`${cls} space-y-1 text-lg text-gray-300`}>
+          {b.items.map(it => {
+            const key = `${b.id}:item:${it._k}`;
+            if (it.note) {
               return (
-                <li key={i} className="list-none text-sm text-gray-500 italic mt-1">
-                  <EditableInline
-                    value={item.text || ""}
-                    rich={false}
-                    onCommit={(text) => updateItem(i, { text })}
-                    onEnter={() => addItem(i)}
-                    onBackspaceEmpty={() => removeItem(i)}
-                  />
+                <li key={it._k} className="list-none text-base text-gray-400">
+                  <EditableField fkey={key} kind="rich" value={it.text} ed={ed} placeholder="보조 설명" />
                 </li>
               );
             }
             return (
-              <li key={i}>
-                <strong>
-                  <EditableInline
-                    value={item.strong || ""}
-                    rich={false}
-                    onCommit={(strong) => updateItem(i, { strong })}
-                  />
-                </strong>
-                <span>{" "}</span>
-                <EditableInline
-                  value={item.text || ""}
-                  rich={true}
-                  onCommit={(text) => updateItem(i, { text })}
-                  onEnter={() => addItem(i)}
-                  onBackspaceEmpty={() => removeItem(i)}
-                />
+              <li key={it._k} className={isTodo ? "todo-item" + (it.checked ? " done" : "") : ""}>
+                {isTodo && (
+                  <button
+                    className="todo-box bx-check"
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => ed.toggleChecked(b.id, it._k)}
+                    aria-label={it.checked ? "완료 해제" : "완료"}
+                  >{it.checked ? "☑" : "☐"}</button>
+                )}
+                <div className={isTodo ? "todo-text bx-li-row" : "bx-li-row"}>
+                  {it.strong ? (
+                    <strong className="text-white bx-li-strong">
+                      <EditableField fkey={`${key}:strong`} kind="rich" value={it.strong} ed={ed} />
+                    </strong>
+                  ) : null}
+                  <EditableField fkey={key} kind="rich" value={it.text} ed={ed} placeholder={isTodo ? "할 일" : "목록"} />
+                </div>
               </li>
             );
           })}
-        </ListTag>
+        </Tag>
       );
     }
 
-    // dispatcher — text/heading/list → 인라인 편집, 나머지 → 읽기 렌더 (설정 패널로 편집)
-    function EditableBlockContent({ block, onChange }) {
-      switch (block.type) {
-        case "text":    return <EditableTextBlock block={block} onChange={onChange} />;
-        case "heading": return <EditableHeadingBlock block={block} onChange={onChange} />;
-        case "list":    return <EditableListBlock block={block} onChange={onChange} />;
-        default:        return <Block block={block} />;
+    function ImageBody({ block, ed }) {
+      const b = block;
+      const fileRef = React.useRef(null);
+      const [urlInput, setUrlInput] = React.useState("");
+      const [over, setOver] = React.useState(false);
+      const [busy, setBusy] = React.useState(false);
+      const mounted = React.useRef(true);
+      React.useEffect(() => () => { mounted.current = false; }, []);
+      const upload = (f) => {
+        setBusy(true);
+        Promise.resolve(ed.uploadInto(b.id, f)).finally(() => { if (mounted.current) setBusy(false); });
+      };
+      if (b._uploading || (busy && !b.url)) {
+        return <div className="image-dropzone busy">⏳ 업로드 중…</div>;
       }
+      if (!b.url) {
+        return (
+          <div
+            className={"image-dropzone" + (over ? " over" : "")}
+            onDragOver={(e) => { e.preventDefault(); e.stopPropagation(); setOver(true); }}
+            onDragLeave={() => setOver(false)}
+            onDrop={(e) => {
+              e.preventDefault(); e.stopPropagation(); setOver(false);
+              const f = Array.from(e.dataTransfer.files || []).filter(x => /^image\//.test(x.type));
+              if (f.length) upload(f[0]);
+            }}
+          >
+            <div style={{ marginBottom: 8 }}>🖼 이미지를 끌어다 놓거나</div>
+            <button className="bx-mini-btn" onClick={() => fileRef.current && fileRef.current.click()}>파일 선택</button>
+            <input ref={fileRef} type="file" accept="image/*" style={{ display: "none" }}
+              onChange={(e) => { const f = e.target.files && e.target.files[0]; if (f) upload(f); e.target.value = ""; }} />
+            <div style={{ display: "flex", gap: 6, marginTop: 10 }}>
+              <input
+                className="bx-url-input"
+                type="url"
+                placeholder="또는 이미지 URL 붙여넣기"
+                value={urlInput}
+                onChange={(e) => setUrlInput(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); ed.setImageUrl(b.id, urlInput); } e.stopPropagation(); }}
+              />
+              <button className="bx-mini-btn" onClick={() => ed.setImageUrl(b.id, urlInput)}>적용</button>
+            </div>
+          </div>
+        );
+      }
+      return (
+        <figure className="mb-2">
+          <div className="bx-static" onMouseDown={(e) => ed.onStaticMouseDown(e, b.id)} onDoubleClick={() => ed.openSettings(b.id)} title="클릭: 선택 · 더블클릭: 설정">
+            <img
+              src={b.url}
+              alt={b.alt || ""}
+              style={{
+                width: b.width ? `${b.width}px` : "100%",
+                maxWidth: "100%",
+                height: "auto",
+                border: "3px solid #6c6c6c",
+                boxShadow: "4px 4px 0px #000",
+                display: "block",
+              }}
+            />
+          </div>
+          <EditableField fkey={`${b.id}:caption`} kind="plain" value={b.caption} ed={ed}
+            className="pixel-font text-center py-3 px-2 bx-caption" placeholder="캡션 입력 (선택)" />
+        </figure>
+      );
     }
 
     // --- SettingsPanel shell ---
@@ -1788,7 +2438,7 @@
       );
     }
 
-    // --- HeadingBlockEdit (emoji + level — 텍스트는 인라인 편집) ---
+    // --- HeadingBlockEdit (이모지 + 레벨 — 텍스트는 본문에서 직접 편집) ---
     function HeadingBlockEdit({ block, onChange, onClose }) {
       return (
         <SettingsPanel title="Heading Block" onClose={onClose}>
@@ -1804,20 +2454,19 @@
             value={block.level || 3}
             onChange={(e) => onChange({ ...block, level: parseInt(e.target.value, 10) })}
           >
-            <option value={2}>H2 — 큰 제목</option>
-            <option value={3}>H3 — 소제목</option>
+            <option value={2}>제목 1 — 큰 제목</option>
+            <option value={3}>제목 2 — 소제목</option>
+            <option value={4}>제목 3 — 작은 소제목</option>
           </select>
-          <div style={{ fontSize: "0.78rem", color: "#a2a2a2", marginTop: 12, lineHeight: 1.4 }}>
-            제목 텍스트는 본문에서 직접 클릭하여 편집합니다.
-          </div>
+          <div className="bx-panel-note">제목 텍스트는 본문에서 직접 편집합니다.</div>
         </SettingsPanel>
       );
     }
 
-    // --- ListBlockEdit (style + 항목별 note 토글 — 내용은 인라인 편집) ---
+    // --- ListBlockEdit (스타일 + 항목별 note 토글 — 내용은 본문에서) ---
     function ListBlockEdit({ block, onChange, onClose }) {
-      const updateItem = (i, patch) => {
-        const next = block.items.map((it, idx) => idx === i ? { ...it, ...patch } : it);
+      const updateItem = (k, patch) => {
+        const next = block.items.map((it) => it._k === k ? { ...it, ...patch } : it);
         onChange({ ...block, items: next });
       };
       const stripTags = (s) => String(s || "").replace(/<[^>]*>/g, "");
@@ -1826,14 +2475,15 @@
           <label>리스트 스타일</label>
           <select
             value={block.style || "disc"}
-            onChange={(e) => onChange({ ...block, style: e.target.value })}
+            onChange={(e) => onChange(convertBlock(block, "list", { style: e.target.value }))}
           >
-            <option value="disc">● 불릿 (disc)</option>
-            <option value="decimal">1. 번호 (decimal)</option>
+            <option value="disc">● 글머리 목록</option>
+            <option value="decimal">1. 번호 목록</option>
+            <option value="todo">☐ 할 일 목록</option>
           </select>
           <label>항목 (note = 보조 설명 행)</label>
           {block.items.map((item, i) => (
-            <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4, fontSize: "0.85rem" }}>
+            <div key={item._k || i} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4, fontSize: "0.85rem" }}>
               <span style={{ flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                 #{i + 1} {stripTags(item.strong || item.text).slice(0, 28) || "(빈 항목)"}
               </span>
@@ -1841,252 +2491,1866 @@
                 <input
                   type="checkbox"
                   checked={!!item.note}
-                  onChange={(e) => updateItem(i, { note: e.target.checked })}
+                  onChange={(e) => updateItem(item._k, { note: e.target.checked })}
                   style={{ width: "auto" }}
                 />
                 note
               </label>
             </div>
           ))}
-          <div style={{ fontSize: "0.78rem", color: "#a2a2a2", marginTop: 12, lineHeight: 1.4 }}>
-            항목 내용은 본문에서 직접 클릭하여 편집합니다.
-            Enter = 항목 추가, 빈 항목에서 Backspace = 삭제.
+          <div className="bx-panel-note">
+            항목 내용은 본문에서 직접 편집합니다. Enter = 항목 추가, 빈 항목에서 Enter = 목록 끝내기,
+            항목 맨 앞 Backspace = 목록에서 빼기.
           </div>
         </SettingsPanel>
       );
     }
 
-    // --- FloatingRichTextToolbar (index.html과 동일 — 에디터에서만 마운트) ---
-    function FloatingRichTextToolbar() {
-      const [state, setState] = React.useState({ visible: false, top: 0, left: 0 });
+    // --- CalloutBlockEdit ---
+    const CALLOUT_EMOJIS = ["💡", "📌", "⚠️", "✅", "❗", "🔥", "📝", "🎯", "🚀", "🧪", "🛠️", "ℹ️"];
+    function CalloutBlockEdit({ block, onChange, onClose }) {
+      return (
+        <SettingsPanel title="Callout Block" onClose={onClose}>
+          <label>이모지</label>
+          <input
+            type="text"
+            value={block.emoji || ""}
+            onChange={(e) => onChange({ ...block, emoji: e.target.value })}
+            placeholder="💡"
+          />
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 8 }}>
+            {CALLOUT_EMOJIS.map(em => (
+              <button key={em} className="bx-emoji-pick" onClick={() => onChange({ ...block, emoji: em })}>{em}</button>
+            ))}
+          </div>
+          <div className="bx-panel-note">본문은 블록에서 직접 편집합니다. Enter = 줄바꿈, 빈 줄에서 Enter = 콜아웃 밖으로.</div>
+        </SettingsPanel>
+      );
+    }
+
+    // --- CodeBlockEdit ---
+    function CodeBlockEdit({ block, onChange, onClose }) {
+      return (
+        <SettingsPanel title="Code Block" onClose={onClose}>
+          <label>언어 표시 (선택 — 우상단 라벨)</label>
+          <input
+            type="text"
+            value={block.lang || ""}
+            onChange={(e) => onChange({ ...block, lang: e.target.value.slice(0, 24) })}
+            placeholder="python, cpp, hlsl ..."
+          />
+          <div className="bx-panel-note">Enter = 줄바꿈, Tab = 공백 2칸, Ctrl+Enter = 코드 블록 밖으로.</div>
+        </SettingsPanel>
+      );
+    }
+
+    // --- 슬래시 명령 항목 ---
+    const SLASH_ITEMS = [
+      { id: "text",     icon: "¶",  label: "텍스트",     kw: "text paragraph 본문 문단 글",       md: "",     make: () => createEmptyBlock("text") },
+      { id: "h1",       icon: "H1", label: "제목 1",     kw: "heading h1 큰제목 헤딩",            md: "#",    make: () => createEmptyBlock("heading", { level: 2 }) },
+      { id: "h2",       icon: "H2", label: "제목 2",     kw: "heading h2 소제목 헤딩",            md: "##",   make: () => createEmptyBlock("heading", { level: 3 }) },
+      { id: "h3",       icon: "H3", label: "제목 3",     kw: "heading h3 작은제목 헤딩",          md: "###",  make: () => createEmptyBlock("heading", { level: 4 }) },
+      { id: "bullet",   icon: "•",  label: "글머리 목록", kw: "bullet list ul 리스트 불릿 목록",   md: "-",    make: () => createEmptyBlock("list", { style: "disc" }) },
+      { id: "number",   icon: "1.", label: "번호 목록",   kw: "numbered list ol 리스트 숫자 목록", md: "1.",   make: () => createEmptyBlock("list", { style: "decimal" }) },
+      { id: "todo",     icon: "☐",  label: "할 일 목록",  kw: "todo checkbox 체크 체크리스트",     md: "[]",   make: () => createEmptyBlock("list", { style: "todo" }) },
+      { id: "toggle",   icon: "▶",  label: "토글",       kw: "toggle details 접기 펼치기",        md: "",     make: () => createEmptyBlock("toggle") },
+      { id: "quote",    icon: "❝",  label: "인용",       kw: "quote blockquote 인용문",           md: ">",    make: () => createEmptyBlock("quote") },
+      { id: "callout",  icon: "💡", label: "콜아웃",     kw: "callout 강조 박스 알림 메모",        md: "",     make: () => createEmptyBlock("callout") },
+      { id: "divider",  icon: "—",  label: "구분선",     kw: "divider hr line 선 구분",           md: "---",  make: () => createEmptyBlock("divider") },
+      { id: "code",     icon: "</>", label: "코드",      kw: "code 코드블록 소스",                md: "```",  make: () => createEmptyBlock("code") },
+      { id: "image",    icon: "🖼", label: "이미지",     kw: "image picture 그림 사진 업로드",     md: "",     make: () => createEmptyBlock("image") },
+      { id: "youtube",  icon: "🎞", label: "미디어",     kw: "media youtube video gif 유튜브 영상 동영상", md: "", make: () => createEmptyBlock("youtube"), settings: true },
+      { id: "button",   icon: "🔘", label: "버튼",       kw: "button link 링크 버튼",             md: "",     make: () => createEmptyBlock("button"), settings: true },
+      { id: "cardgrid", icon: "▦",  label: "카드 그리드", kw: "card grid 카드 그리드 갤러리",       md: "",     make: () => createEmptyBlock("cardgrid"), settings: true },
+    ];
+    const HANGUL_CHO = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+    function toChosung(s) {
+      let out = "";
+      for (const ch of s) {
+        const c = ch.charCodeAt(0);
+        out += c >= 0xac00 && c <= 0xd7a3 ? HANGUL_CHO[Math.floor((c - 0xac00) / 588)] : ch;
+      }
+      return out;
+    }
+    function filterSlash(query) {
+      const q = (query || "").trim().toLowerCase();
+      if (!q) return SLASH_ITEMS;
+      const jamoOnly = /^[ㄱ-ㅎ]+$/.test(q);
+      return SLASH_ITEMS.filter(it => {
+        const hay = (it.label + " " + it.kw).toLowerCase();
+        if (hay.includes(q)) return true;
+        return jamoOnly && toChosung(it.label.replace(/\s/g, "") + " " + it.kw).includes(q);
+      });
+    }
+
+    // --- 마크다운 단축 ---
+    function matchMarkdownPrefix(t) {
+      switch (t) {
+        case "# ": return { to: "heading", level: 2 };
+        case "## ": return { to: "heading", level: 3 };
+        case "### ": return { to: "heading", level: 4 };
+        case "- ": case "* ": case "+ ": return { to: "list", style: "disc" };
+        case "1. ": return { to: "list", style: "decimal" };
+        case "[] ": case "[ ] ": return { to: "list", style: "todo" };
+        case "> ": return { to: "quote" };
+        case "```": return { to: "code" };
+        case "---": return { to: "divider" };
+        default: return null;
+      }
+    }
+
+    // --- 붙여넣기 → 세그먼트 ---
+    function segmentsFromText(text) {
+      const lines = String(text || "").replace(/\r\n?/g, "\n").split("\n");
+      const segs = [];
+      let code = null;
+      lines.forEach(raw => {
+        if (code) {
+          if (/^```/.test(raw.trim())) { segs.push({ type: "code", text: code.join("\n") }); code = null; }
+          else code.push(raw);
+          return;
+        }
+        const line = raw.replace(/ /g, " ");
+        if (!line.trim()) return;
+        if (/^```/.test(line.trim())) { code = []; return; }
+        let m;
+        if ((m = line.match(/^(#{1,3})\s+(.*)$/))) segs.push({ type: "heading", level: m[1].length + 1, text: m[2] });
+        else if ((m = line.match(/^\s*\[( |x|X)?\]\s+(.*)$/))) segs.push({ type: "li", style: "todo", html: escapeHtml(m[2]), checked: !!(m[1] && m[1].trim()) });
+        else if ((m = line.match(/^\s*[-*+•]\s+(.*)$/))) segs.push({ type: "li", style: "disc", html: escapeHtml(m[1]) });
+        else if ((m = line.match(/^\s*\d+[.)]\s+(.*)$/))) segs.push({ type: "li", style: "decimal", html: escapeHtml(m[1]) });
+        else if ((m = line.match(/^>\s?(.*)$/))) segs.push({ type: "quote", html: escapeHtml(m[1]) });
+        else if (/^-{3,}$/.test(line.trim())) segs.push({ type: "divider" });
+        else segs.push({ type: "text", html: escapeHtml(line) });
+      });
+      if (code) segs.push({ type: "code", text: code.join("\n") });
+      return segs;
+    }
+    function segmentsFromHtml(html) {
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const segs = [];
+      let buf = "";
+      const flushBuf = () => {
+        const h = cleanRich(buf);
+        if (h) segs.push({ type: "text", html: h });
+        buf = "";
+      };
+      const BLOCK = /^(P|DIV|H[1-6]|LI|BLOCKQUOTE|PRE|UL|OL|TABLE|TBODY|THEAD|TFOOT|TR|TD|TH|SECTION|ARTICLE|HEADER|FOOTER|MAIN|NAV|ASIDE|FIGURE|FIGCAPTION|HR|DL|DT|DD)$/;
+      const SKIP = /^(SCRIPT|STYLE|META|LINK|TITLE|HEAD|TEMPLATE|NOSCRIPT|IFRAME|OBJECT|EMBED|SVG)$/;
+      const visit = (node, listStyle) => {
+        Array.from(node.childNodes).forEach(c => {
+          if (c.nodeType === 3) { buf += escapeHtml(c.nodeValue.replace(/[\r\n\t ]+/g, " ")); return; }
+          if (c.nodeType !== 1) return;
+          const tag = c.tagName.toUpperCase();
+          if (SKIP.test(tag)) return;
+          if (!BLOCK.test(tag)) { buf += tag === "BR" ? "<br>" : c.outerHTML; return; }
+          flushBuf();
+          if (/^H[1-6]$/.test(tag)) {
+            const t = c.textContent.replace(/\s+/g, " ").trim();
+            if (t) segs.push({ type: "heading", level: tag === "H1" ? 2 : tag === "H2" ? 3 : 4, text: t });
+          } else if (tag === "LI") {
+            const inner = c.cloneNode(true);
+            inner.querySelectorAll("ul,ol").forEach(x => x.remove());
+            const h = cleanRich(inner.innerHTML);
+            if (h) segs.push({ type: "li", style: listStyle || "disc", html: h });
+            Array.from(c.children).filter(x => /^(UL|OL)$/.test(x.tagName)).forEach(n => visit(n, n.tagName === "OL" ? "decimal" : "disc"));
+          } else if (tag === "UL" || tag === "OL") {
+            visit(c, tag === "OL" ? "decimal" : "disc");
+          } else if (tag === "BLOCKQUOTE") {
+            const h = cleanRich(c.innerHTML);
+            if (h) segs.push({ type: "quote", html: h });
+          } else if (tag === "PRE") {
+            const t = c.textContent.replace(/\n$/, "");
+            if (t.trim()) segs.push({ type: "code", text: t });
+          } else if (tag === "HR") {
+            segs.push({ type: "divider" });
+          } else {
+            visit(c, listStyle);
+            flushBuf();
+          }
+        });
+      };
+      visit(doc.body, null);
+      flushBuf();
+      return segs;
+    }
+    function segHtml(s) {
+      if (s.type === "heading") return escapeHtml(s.text);
+      if (s.type === "code") return textToHtml(s.text);
+      if (s.type === "divider") return "";
+      return s.html || "";
+    }
+    function segsToBlocks(segs) {
+      const out = [];
+      segs.forEach(s => {
+        if (s.type === "li") {
+          const last = out[out.length - 1];
+          const item = s.style === "todo" ? { _k: newItemKey(), text: s.html, checked: !!s.checked } : { _k: newItemKey(), text: s.html };
+          if (last && last.type === "list" && last.style === s.style) last.items.push(item);
+          else out.push({ id: newBlockId(), type: "list", style: s.style, items: [item] });
+        } else if (s.type === "heading") out.push({ id: newBlockId(), type: "heading", level: s.level, text: s.text, emoji: null });
+        else if (s.type === "quote") out.push({ id: newBlockId(), type: "quote", html: s.html });
+        else if (s.type === "code") out.push({ id: newBlockId(), type: "code", text: s.text, lang: "" });
+        else if (s.type === "divider") out.push({ id: newBlockId(), type: "divider" });
+        else out.push({ id: newBlockId(), type: "text", html: s.html });
+      });
+      return out;
+    }
+    function youtubeIdFromUrl(t) {
+      const m = String(t || "").trim().match(/^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})\S*$/);
+      return m ? m[1] : null;
+    }
+
+    // --- 인라인 서식 ---
+    const FORMAT_TAGS = new Set(["B", "STRONG", "I", "EM", "U", "S", "STRIKE", "DEL", "CODE", "MARK"]);
+    function unwrapEl(node) {
+      const p = node.parentNode;
+      if (!p) return;
+      while (node.firstChild) p.insertBefore(node.firstChild, node);
+      p.removeChild(node);
+    }
+    function closestIn(node, el, tagName) {
+      let n = node && (node.nodeType === 1 ? node : node.parentNode);
+      while (n && n !== el) {
+        if (n.nodeName === tagName) return n;
+        n = n.parentNode;
+      }
+      return null;
+    }
+    function fireInput(el) {
+      if (el && el.__bxCapture) el.__bxCapture();
+    }
+    // anc(서식 요소) 를 marker 경계에서 쪼개 marker 부분만 anc 밖으로 꺼낸다 — 선택 밖 서식은 유지
+    function liftOutOf(anc, marker) {
+      const parent = anc.parentNode;
+      if (!parent) return;
+      const after = document.createRange();
+      after.setStartAfter(marker);
+      after.setEnd(anc, anc.childNodes.length);
+      const fa = after.extractContents();
+      const before = document.createRange();
+      before.setStart(anc, 0);
+      before.setEndBefore(marker);
+      const fb = before.extractContents();
+      const isEmptyFrag = (f) => f.textContent.replace(/\u200b/g, "") === "" && !f.querySelector("br");
+      if (!isEmptyFrag(fb)) { const pre = anc.cloneNode(false); pre.appendChild(fb); parent.insertBefore(pre, anc); }
+      parent.insertBefore(marker, anc);
+      if (!isEmptyFrag(fa)) { const post = anc.cloneNode(false); post.appendChild(fa); parent.insertBefore(post, anc); }
+      parent.removeChild(anc);
+    }
+    function selectMarkerAndUnwrap(marker) {
+      const first = marker.firstChild, last = marker.lastChild;
+      unwrapEl(marker);
+      if (first && last) {
+        const nr = document.createRange();
+        nr.setStartBefore(first);
+        nr.setEndAfter(last);
+        const s = document.getSelection();
+        s.removeAllRanges();
+        s.addRange(nr);
+      }
+    }
+    function toggleWrap(el, tagName) {
+      const r = getSelRange(el);
+      if (!r || r.collapsed) return;
+      const existing = closestIn(r.startContainer, el, tagName);
+      const frag = r.extractContents();
+      frag.querySelectorAll(tagName.toLowerCase()).forEach(unwrapEl);
+      if (existing && el.contains(existing)) {
+        // 이미 같은 서식 안 → 선택 부분만 서식 해제
+        const marker = document.createElement("span");
+        marker.appendChild(frag);
+        r.insertNode(marker);
+        if (existing.contains(marker)) liftOutOf(existing, marker);
+        selectMarkerAndUnwrap(marker);
+      } else {
+        const w = document.createElement(tagName.toLowerCase());
+        w.appendChild(frag);
+        r.insertNode(w);
+        const nr = document.createRange();
+        nr.selectNodeContents(w);
+        const s = document.getSelection();
+        s.removeAllRanges();
+        s.addRange(nr);
+      }
+      fireInput(el);
+    }
+    function clearFormatting(el) {
+      const r = getSelRange(el);
+      if (!r || r.collapsed) return;
+      const frag = r.extractContents();
+      frag.querySelectorAll("b,strong,i,em,u,s,strike,del,code,mark").forEach(unwrapEl);
+      const marker = document.createElement("span");
+      marker.appendChild(frag);
+      r.insertNode(marker);
+      // 선택을 감싼 서식 조상: 안쪽부터 경계에서 쪼개 marker 만 꺼냄
+      let n = marker.parentNode;
+      while (n && n !== el) {
+        if (FORMAT_TAGS.has(n.nodeName)) { liftOutOf(n, marker); n = marker.parentNode; }
+        else n = n.parentNode;
+      }
+      selectMarkerAndUnwrap(marker);
+      fireInput(el);
+    }
+    function execFormat(el, cmd) {
+      document.execCommand(cmd, false, null); // input 이벤트 발생 → capture
+      if (el) fireInput(el);
+    }
+
+    // --- InlineToolbar (텍스트 선택 시 — 리치 필드 전용) ---
+    function InlineToolbar({ containerRef, apiRef }) {
+      const [st, setSt] = React.useState({ visible: false, top: 0, left: 0 });
       const [linkMode, setLinkMode] = React.useState(false);
       const [linkUrl, setLinkUrl] = React.useState("");
-      const savedRangeRef = React.useRef(null);
+      const [linkErr, setLinkErr] = React.useState("");
+      const ctxRef = React.useRef({ range: null, el: null, anchor: null });
+      const linkModeRef = React.useRef(false);
+      linkModeRef.current = linkMode;
+
+      const findField = (node) => {
+        const n = node && (node.nodeType === 1 ? node : node.parentElement);
+        const f = n && n.closest ? n.closest("[data-fkey][data-kind='rich']") : null;
+        return f && containerRef.current && containerRef.current.contains(f) ? f : null;
+      };
 
       React.useEffect(() => {
-        const onSelectionChange = () => {
-          const sel = document.getSelection();
-          if (!sel || sel.rangeCount === 0 || sel.isCollapsed) {
-            setState(prev => prev.visible ? { visible: false, top: 0, left: 0 } : prev);
-            setLinkMode(false);
+        const onSel = () => {
+          if (linkModeRef.current) return;
+          const s = document.getSelection();
+          if (!s || !s.rangeCount || s.isCollapsed) {
+            setSt(p => p.visible ? { visible: false, top: 0, left: 0 } : p);
             return;
           }
-          const range = sel.getRangeAt(0);
-          const anchor = sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement);
-          if (!anchor || !anchor.closest("[contenteditable='true']")) {
-            setState(prev => prev.visible ? { visible: false, top: 0, left: 0 } : prev);
+          const f = findField(s.anchorNode);
+          if (!f || !f.contains(s.focusNode)) {
+            setSt(p => p.visible ? { visible: false, top: 0, left: 0 } : p);
             return;
           }
-          const rect = range.getBoundingClientRect();
+          const r = s.getRangeAt(0);
+          const rect = r.getBoundingClientRect();
           if (rect.width === 0 && rect.height === 0) return;
-          savedRangeRef.current = range.cloneRange();
-          setState({
-            visible: true,
-            top: rect.top - 40,
-            left: rect.left + rect.width / 2 - 60,
-          });
+          ctxRef.current = { range: r.cloneRange(), el: f, anchor: closestIn(r.startContainer, f, "A") };
+          setSt({ visible: true, top: Math.max(8, rect.top - 44), left: Math.max(8, rect.left + rect.width / 2 - 150) });
         };
-        document.addEventListener("selectionchange", onSelectionChange);
-        return () => document.removeEventListener("selectionchange", onSelectionChange);
+        document.addEventListener("selectionchange", onSel);
+        return () => document.removeEventListener("selectionchange", onSel);
       }, []);
 
-      React.useEffect(() => {
-        const onKey = (e) => {
-          if (!state.visible && !(document.activeElement && document.activeElement.closest && document.activeElement.closest("[contenteditable='true']"))) return;
-          if (!(e.ctrlKey || e.metaKey)) return;
-          if (e.key.toLowerCase() === "b") { e.preventDefault(); captureCurrentRange(); document.execCommand("bold"); }
-          if (e.key.toLowerCase() === "i") { e.preventDefault(); captureCurrentRange(); document.execCommand("italic"); }
-          if (e.key.toLowerCase() === "k") { e.preventDefault(); captureCurrentRange(); openLinkMode(); }
-        };
-        document.addEventListener("keydown", onKey);
-        return () => document.removeEventListener("keydown", onKey);
-      }, [state.visible]);
-
-      const restoreSelection = () => {
-        const sel = document.getSelection();
-        if (savedRangeRef.current && sel) {
-          sel.removeAllRanges();
-          sel.addRange(savedRangeRef.current);
-        }
+      const restore = () => {
+        const { range, el } = ctxRef.current;
+        if (!range || !el) return null;
+        try { el.focus({ preventScroll: true }); } catch (_) { el.focus(); }
+        const s = document.getSelection();
+        s.removeAllRanges();
+        s.addRange(range);
+        return el;
       };
 
-      const captureCurrentRange = () => {
-        const sel = document.getSelection();
-        if (sel && sel.rangeCount > 0) {
-          savedRangeRef.current = sel.getRangeAt(0).cloneRange();
-        }
-      };
-
-      const openLinkMode = () => {
+      const openLink = () => {
+        const s = document.getSelection();
+        if (!s || !s.rangeCount || s.isCollapsed) return; // 선택 없으면 무시 (이전 범위 재사용 금지)
+        const f = findField(s.anchorNode);
+        if (!f || !f.contains(s.focusNode)) return;
+        const r0 = s.getRangeAt(0);
+        ctxRef.current = { range: r0.cloneRange(), el: f, anchor: closestIn(r0.startContainer, f, "A") };
+        const a = ctxRef.current.anchor;
+        setLinkUrl(a ? (a.getAttribute("href") || "") : "");
+        setLinkErr("");
         setLinkMode(true);
-        setLinkUrl("");
+        if (!st.visible) {
+          const rect = ctxRef.current.range.getBoundingClientRect();
+          setSt({ visible: true, top: Math.max(8, rect.top - 44), left: Math.max(8, rect.left + rect.width / 2 - 150) });
+        }
+      };
+      const closeLink = (restoreSel) => {
+        setLinkMode(false);
+        setLinkErr("");
+        if (restoreSel) restore();
       };
       const applyLink = () => {
-        restoreSelection();
-        if (linkUrl) {
-          document.execCommand("createLink", false, linkUrl);
-          const sel = document.getSelection();
-          if (sel && sel.anchorNode) {
-            const a = sel.anchorNode.parentElement && sel.anchorNode.parentElement.closest("a");
-            if (a && linkUrl.match(/^https?:/)) {
-              a.setAttribute("target", "_blank");
-              a.setAttribute("rel", "noopener noreferrer");
-            }
-          }
+        const url = linkUrl.trim();
+        if (!url) { closeLink(true); return; }
+        const safe = safeHref(url);
+        if (safe === "#" && url !== "#") { setLinkErr("허용되지 않는 주소입니다 (http/https/mailto/tel/상대경로)"); return; }
+        const el = restore();
+        if (!el) { closeLink(false); return; }
+        const a0 = ctxRef.current.anchor;
+        if (a0 && el.contains(a0)) {
+          a0.setAttribute("href", safe);
+        } else {
+          document.execCommand("createLink", false, safe);
         }
+        el.querySelectorAll("a").forEach(a => {
+          const h = a.getAttribute("href") || "";
+          if (/^https?:/i.test(h)) { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener noreferrer"); }
+          else { a.removeAttribute("target"); a.removeAttribute("rel"); }
+        });
+        const s = document.getSelection();
+        if (s && s.rangeCount) s.collapseToEnd();
+        fireInput(el);
         setLinkMode(false);
-        const active = document.activeElement;
-        if (active && typeof active.blur === "function") active.blur();
+      };
+      const removeLink = () => {
+        const el = restore();
+        const a = ctxRef.current.anchor;
+        if (el && a && el.contains(a)) unwrapEl(a);
+        fireInput(el);
+        setLinkMode(false);
       };
 
-      if (!state.visible) return null;
+      apiRef.current = { openLink, isLinkMode: () => linkModeRef.current };
 
+      if (!st.visible) return null;
+      const act = (fn) => () => { const el = restore(); if (el) fn(el); };
+      const qs = (c) => { try { return document.queryCommandState(c); } catch (_) { return false; } };
       return (
         <div
-          className="floating-rich-toolbar"
-          style={{ top: state.top, left: state.left }}
-          onMouseDown={(e) => e.preventDefault()}
+          className="floating-rich-toolbar bx-inline-toolbar"
+          data-bx-overlay="true"
+          style={{ top: st.top, left: st.left }}
+          onMouseDown={(e) => { if (e.target.tagName !== "INPUT") e.preventDefault(); }}
         >
           {linkMode ? (
             <div className="link-input">
               <input
                 autoFocus
-                type="url"
+                type="text"
                 placeholder="https://..."
                 value={linkUrl}
-                onChange={(e) => setLinkUrl(e.target.value)}
+                onChange={(e) => { setLinkUrl(e.target.value); setLinkErr(""); }}
                 onKeyDown={(e) => {
+                  e.stopPropagation();
                   if (e.key === "Enter") { e.preventDefault(); applyLink(); }
-                  if (e.key === "Escape") { e.preventDefault(); setLinkMode(false); }
+                  if (e.key === "Escape") { e.preventDefault(); closeLink(true); }
                 }}
               />
-              <button onClick={applyLink}>OK</button>
+              <button onClick={applyLink} title="적용">OK</button>
+              {ctxRef.current.anchor && <button onClick={removeLink} title="링크 제거">⨯</button>}
+              {linkErr && <div className="bx-link-err">{linkErr}</div>}
             </div>
           ) : (
             <React.Fragment>
-              <button onClick={() => { captureCurrentRange(); document.execCommand("bold"); }} title="Bold (Ctrl+B)">B</button>
-              <button onClick={() => { captureCurrentRange(); document.execCommand("italic"); }} title="Italic (Ctrl+I)"><i>I</i></button>
-              <button onClick={() => { captureCurrentRange(); openLinkMode(); }} title="Link (Ctrl+K)">🔗</button>
+              <button className={qs("bold") ? "on" : ""} onClick={act(el => execFormat(el, "bold"))} title="굵게 (Ctrl+B)"><b>B</b></button>
+              <button className={qs("italic") ? "on" : ""} onClick={act(el => execFormat(el, "italic"))} title="기울임 (Ctrl+I)"><i>I</i></button>
+              <button className={qs("underline") ? "on" : ""} onClick={act(el => execFormat(el, "underline"))} title="밑줄 (Ctrl+U)"><u>U</u></button>
+              <button className={qs("strikeThrough") ? "on" : ""} onClick={act(el => execFormat(el, "strikeThrough"))} title="취소선 (Ctrl+Shift+S)"><s>S</s></button>
+              <button onClick={act(el => toggleWrap(el, "CODE"))} title="인라인 코드 (Ctrl+E)" style={{ fontFamily: "monospace" }}>&lt;/&gt;</button>
+              <button onClick={act(el => toggleWrap(el, "MARK"))} title="하이라이트 (Ctrl+Shift+H)">🖍</button>
+              <button onClick={() => openLink()} title="링크 (Ctrl+K)">🔗</button>
+              <button onClick={act(el => clearFormatting(el))} title="서식 지우기">⨯</button>
             </React.Fragment>
           )}
         </div>
       );
     }
 
-    // --- PostBlocksEditor (index.html EditableSection의 blocks 전용 적응판) ---
-    // onBlocksChange(fn): fn(blocks) => nextBlocks — 부모가 dirty 마킹 담당
-    function PostBlocksEditor({ blocks, onBlocksChange, token }) {
-      const [pickerAt, setPickerAt] = React.useState(null);
-      const [settingsIdx, setSettingsIdx] = React.useState(null);
+    // --- 단축키 도움말 ---
+    const SHORTCUT_ROWS = [
+      ["/", "명령 메뉴 (블록 맨 앞 또는 공백 뒤)"],
+      ["Enter / Shift+Enter", "새 블록 / 블록 안 줄바꿈"],
+      ["Backspace (맨 앞)", "앞 블록과 합치기 · 일반 텍스트로 바꾸기"],
+      ["Esc", "블록 선택 (선택 후 Del 삭제 · Enter 편집)"],
+      ["Ctrl+D", "블록 복제"],
+      ["Ctrl+Shift+↑ / ↓", "블록 위/아래로 이동"],
+      ["Ctrl+Z / Ctrl+Shift+Z", "실행 취소 / 다시 실행"],
+      ["Ctrl+S", "저장"],
+      ["Ctrl+B / I / U", "굵게 / 기울임 / 밑줄"],
+      ["Ctrl+Shift+S", "취소선"],
+      ["Ctrl+E / Ctrl+Shift+H", "인라인 코드 / 하이라이트"],
+      ["Ctrl+K", "링크"],
+      ["# ␣  ## ␣  ### ␣", "제목 1 / 2 / 3"],
+      ["- ␣  1. ␣  [] ␣", "글머리 / 번호 / 할 일 목록"],
+      ["> ␣   ```   ---", "인용 / 코드 / 구분선"],
+      ["⋮⋮ 드래그 / 클릭", "블록 이동 / 블록 메뉴"],
+    ];
+    function ShortcutHelp({ onClose }) {
+      return (
+        <SettingsPanel title="단축키 · 사용법" onClose={onClose}>
+          <table className="bx-help-table">
+            <tbody>
+              {SHORTCUT_ROWS.map(([k, d]) => (
+                <tr key={k}><td><kbd>{k}</kbd></td><td>{d}</td></tr>
+              ))}
+            </tbody>
+          </table>
+          <div className="bx-panel-note">
+            이미지는 파일을 붙여넣거나(Ctrl+V) 본문에 끌어다 놓으면 바로 업로드됩니다.
+            저장 전 변경은 이 브라우저에 자동 백업되어, 탭이 닫혀도 다음에 복원할 수 있습니다.
+          </div>
+        </SettingsPanel>
+      );
+    }
 
-      const moveBlock = (idx, delta) => {
-        onBlocksChange(prev => {
-          const j = idx + delta;
-          if (j < 0 || j >= prev.length) return prev;
-          const next = prev.slice();
-          [next[idx], next[j]] = [next[j], next[idx]];
-          return next;
-        });
+    // --- BlockEditor (PostBlocksEditor 대체) ---
+    function BlockEditor({ blocks, apply, flushPending, scheduleCommit, hasPending, registryRef, pendingFocusRef, uploadsRef, restore, token, toast, undo, redo }) {
+      const containerRef = React.useRef(null);
+      const rowEls = React.useRef(new Map());
+      const blocksRef = React.useRef(blocks);
+      blocksRef.current = blocks;
+      const toolbarApi = React.useRef({ openLink: () => {}, isLinkMode: () => false });
+
+      const [selectedId, setSelectedId] = React.useState(null);
+      const [focusedId, setFocusedId] = React.useState(null);
+      const [slash, setSlash] = React.useState(null); // { fkey, blockId, start, query, index, top, left }
+      const slashRef = React.useRef(null);
+      slashRef.current = slash;
+      const [menu, setMenu] = React.useState(null); // { id, top, left, sub }
+      const [settingsId, setSettingsId] = React.useState(null);
+      const [drag, setDrag] = React.useState(null); // { id, index, lineY }
+      const dragRef = React.useRef(null);
+      const overlayOpenRef = React.useRef(false);
+      overlayOpenRef.current = !!(menu || settingsId);
+
+      const getBlock = (id) => blocksRef.current.find(b => b.id === id) || null;
+      const keyEl = (k) => (k ? registryRef.current.get(k) || null : null);
+
+      // --- 포커스 요청 적용 (자식 동기화 layout effect 이후) ---
+      const lastRestoreN = React.useRef(restore.n);
+      React.useLayoutEffect(() => {
+        if (restore.n !== lastRestoreN.current) {
+          lastRestoreN.current = restore.n;
+          if (restore.sel && restore.sel.key) pendingFocusRef.current = { key: restore.sel.key, pos: restore.sel.pos };
+        }
+        const pf = pendingFocusRef.current;
+        if (!pf) return;
+        pendingFocusRef.current = null;
+        if (pf.blockId) {
+          const tb = blocksRef.current.find(x => x.id === pf.blockId);
+          if (!tb) return;
+          const ks = fieldsOf(tb);
+          if (ks.length) {
+            const el0 = keyEl(pf.edge === "start" ? ks[0] : ks[ks.length - 1]);
+            if (el0) setCaret(el0, pf.edge === "start" ? "start" : "end");
+            return;
+          }
+          pf.selectId = tb.id;
+        }
+        if (pf.selectId) {
+          setSelectedId(pf.selectId);
+          if (containerRef.current) containerRef.current.focus({ preventScroll: true });
+          return;
+        }
+        const el = keyEl(pf.key);
+        if (el) {
+          setCaret(el, pf.pos == null ? "end" : pf.pos);
+          if (pf.then) pf.then(el);
+        }
+      });
+
+      // --- 선택 ---
+      const selectBlock = React.useCallback((id) => {
+        setSlash(null);
+        setSelectedId(id);
+        const a = document.activeElement;
+        if (a && a.closest && a.closest("[data-fkey]")) a.blur();
+        if (containerRef.current) containerRef.current.focus({ preventScroll: true });
+        const row = rowEls.current.get(id);
+        if (row) {
+          const r = row.getBoundingClientRect();
+          if (r.top < 120 || r.bottom > window.innerHeight - 40) row.scrollIntoView({ block: "nearest" });
+        }
+      }, []);
+
+      // 바깥 클릭 → 선택 해제 (오버레이·패널·토스트 제외)
+      React.useEffect(() => {
+        if (!selectedId) return;
+        const onDown = (e) => {
+          const t = e.target;
+          if (containerRef.current && containerRef.current.contains(t)) return;
+          if (t.closest && t.closest("[data-bx-overlay], .settings-panel, .settings-panel-backdrop, .toast-container")) return;
+          setSelectedId(null);
+        };
+        document.addEventListener("mousedown", onDown);
+        return () => document.removeEventListener("mousedown", onDown);
+      }, [selectedId]);
+
+      const focusKey = (k, pos) => {
+        const el = keyEl(k);
+        if (el) { setSelectedId(null); setCaret(el, pos); return true; }
+        return false;
       };
-      const deleteBlock = (idx) => {
-        onBlocksChange(prev => prev.filter((_, i) => i !== idx));
-        setSettingsIdx(null);
-      };
-      const updateBlockAt = (idx, updated) => {
-        onBlocksChange(prev => prev.map((b, i) => i === idx ? updated : b));
-      };
-      const insertBlockAt = (idx, type) => {
-        const newBlock = createEmptyBlock(type);
-        onBlocksChange(prev => [...prev.slice(0, idx), newBlock, ...prev.slice(idx)]);
-        setPickerAt(null);
+      const focusBlockEdge = (b, edge) => {
+        const ks = fieldsOf(b);
+        if (!ks.length) { selectBlock(b.id); return; }
+        focusKey(edge === "start" ? ks[0] : ks[ks.length - 1], edge);
       };
 
-      const closePicker = React.useCallback(() => setPickerAt(null), []);
-      const closeSettings = React.useCallback(() => setSettingsIdx(null), []);
+      // --- 편집 API 묶음 (EditableField 가 ref 로 참조) ---
+      const ed = {};
+      ed.register = (k, el) => { registryRef.current.set(k, el); };
+      ed.hasPending = hasPending;
+      ed.unregister = (k, el) => { if (registryRef.current.get(k) === el) registryRef.current.delete(k); };
+      ed.openSettings = (id) => { flushPending(); setSettingsId(id); };
+      ed.onFieldFocus = (meta) => { setSelectedId(null); setFocusedId(meta.blockId); };
+      ed.onFieldBlur = (meta) => {
+        flushPending();
+        setFocusedId(f => (f === meta.blockId ? null : f));
+        setTimeout(() => {
+          const s = slashRef.current;
+          if (s && s.fkey === meta.fkey && document.activeElement !== keyEl(meta.fkey)) setSlash(null);
+        }, 0);
+      };
+      ed.onHistory = (isRedo) => { isRedo ? redo() : undo(); };
+      ed.onStaticMouseDown = (e, id) => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        if (e.shiftKey) return;
+        selectBlock(id);
+      };
 
-      const renderSettingsPanel = () => {
-        if (settingsIdx === null) return null;
-        const block = blocks[settingsIdx];
-        if (!block) return null;
-        const onBlockChange = (updated) => updateBlockAt(settingsIdx, updated);
-        switch (block.type) {
-          case "image":    return <ImageBlockEdit    block={block} onChange={onBlockChange} token={token} onClose={closeSettings} />;
-          case "youtube":  return <YoutubeBlockEdit  block={block} onChange={onBlockChange} token={token} onClose={closeSettings} />;
-          case "button":   return <ButtonBlockEdit   block={block} onChange={onBlockChange}               onClose={closeSettings} />;
-          case "cardgrid": return <CardgridBlockEdit block={block} onChange={onBlockChange} token={token} onClose={closeSettings} />;
-          case "heading":  return <HeadingBlockEdit  block={block} onChange={onBlockChange}               onClose={closeSettings} />;
-          case "list":     return <ListBlockEdit     block={block} onChange={onBlockChange}               onClose={closeSettings} />;
-          default:
-            return (
-              <SettingsPanel title={`${block.type} Block`} onClose={closeSettings}>
-                <div style={{ fontSize: "0.85rem", color: "#a2a2a2" }}>
-                  text 블록은 본문 직접 클릭으로 편집합니다. (드래그 선택 시 B / I / 링크 툴바)
-                </div>
-              </SettingsPanel>
-            );
+      // 입력 → 커밋 예약 + 슬래시/마크다운 감지
+      ed.onFieldInput = (meta, el, value, ne) => {
+        scheduleCommit(meta, value);
+        if (!ne || ne.isComposing) {
+          // 조합 중에도 슬래시 쿼리는 읽기만 갱신 (DOM 변경 없음)
+          if (ne && ne.isComposing) updateSlash(meta, el);
+          return;
+        }
+        const s = slashRef.current;
+        if (s && s.fkey === meta.fkey) { updateSlash(meta, el); return; }
+        const r = getSelRange(el);
+        if (!r || !r.collapsed) return;
+        const before = rangeBefore(el, r).toString().replace(/ /g, " ");
+        // 슬래시: 블록 맨 앞 또는 공백 뒤의 "/"
+        if (ne.data === "/" && meta.kind === "rich" && before.endsWith("/")) {
+          const prevCh = before.length >= 2 ? before.charAt(before.length - 2) : "";
+          if (!prevCh || /\s/.test(prevCh)) {
+            const rects = r.getClientRects();
+            const rect = rects.length ? rects[0] : el.getBoundingClientRect();
+            setSlash({ fkey: meta.fkey, blockId: meta.blockId, start: before.length - 1, query: "", index: 0, top: rect.bottom + 6, above: rect.top - 6, left: rect.left });
+            return;
+          }
+        }
+        // 마크다운 단축 (text 블록, 본문 필드만)
+        const b = getBlock(meta.blockId);
+        if (b && b.type === "text" && meta.field === "html" && before.length <= 4 &&
+            ne.inputType === "insertText" && ne.data && before.endsWith(ne.data.slice(-1).replace(/\u00a0/g, " "))) {
+          const md = matchMarkdownPrefix(before);
+          if (md) {
+            const prefix = before;
+            setTimeout(() => applyMarkdown(meta, prefix, md), 0);
+          }
         }
       };
 
+      const updateSlash = (meta, el) => {
+        const s = slashRef.current;
+        if (!s || s.fkey !== meta.fkey) return;
+        const r = getSelRange(el);
+        if (!r) { setSlash(null); return; }
+        const before = rangeBefore(el, r).toString();
+        if (before.length <= s.start || before.charAt(s.start) !== "/") { setSlash(null); return; }
+        const query = before.slice(s.start + 1);
+        const results = filterSlash(query);
+        if (/\s{2,}/.test(query) || query.length > 24 || (!results.length && /\s$/.test(query))) { setSlash(null); return; }
+        setSlash(prev => prev ? { ...prev, query, index: Math.min(prev.index, Math.max(0, results.length - 1)) } : prev);
+      };
+
+      const applyMarkdown = (meta, prefix, md) => {
+        const el = keyEl(meta.fkey);
+        if (!el) return;
+        const t = (el.textContent || "").replace(/ /g, " ");
+        if (!t.startsWith(prefix)) return; // 그새 지워짐
+        const plen = prefix.length;
+        const caretAfter = Math.max(0, (getSelRange(el) ? caretOffset(el) : plen) - plen);
+        deleteTextRange(el, 0, plen);
+        const rest = readFieldValue(el, "rich");
+        flushPending();
+        const id = meta.blockId;
+        if (md.to === "divider") {
+          const tid = newBlockId();
+          apply(bs => Ops.replace(bs, id, [{ id: newBlockId(), type: "divider" }, { id: tid, type: "text", html: rest }]),
+            { focus: { key: `${tid}:html`, pos: caretAfter } });
+          return;
+        }
+        let nb;
+        if (md.to === "list") nb = { id, type: "list", style: md.style, items: [mkItem(md.style, rest)] };
+        else nb = convertBlock({ id, type: "text", html: rest }, md.to, md);
+        const fk = fieldsOf(nb)[0];
+        apply(bs => Ops.replace(bs, id, [nb]), { focus: { key: fk, pos: caretAfter } });
+      };
+
+      // --- 슬래시 선택 ---
+      const slashResults = slash ? filterSlash(slash.query) : [];
+      const chooseSlash = (item) => {
+        const s = slashRef.current;
+        if (!s) return;
+        const el = keyEl(s.fkey);
+        setSlash(null);
+        if (el) {
+          const t = el.textContent || "";
+          if (t.charAt(s.start) === "/") deleteTextRange(el, s.start, Math.min(t.length, s.start + 1 + s.query.length));
+          fireInput(el);
+        }
+        flushPending();
+        const meta = parseFieldKey(s.fkey);
+        const cur = getBlock(meta.blockId);
+        if (!cur) return;
+        const nb = item.make();
+        const curVal = el ? readFieldValue(el, el.getAttribute("data-kind")) : "";
+        const blankHere = (() => {
+          if (cur.type === "list") return cur.items.length === 1 && isBlankHtml(curVal);
+          if (cur.type === "toggle") return isBlankHtml(cur.summary) && isBlankHtml(cur.html) && isBlankHtml(curVal);
+          return ["text", "quote", "callout"].includes(cur.type) && isBlankHtml(curVal);
+        })();
+        const ks = fieldsOf(nb);
+        const after = () => {
+          if (ks.length) return { key: ks[0], pos: "start" };
+          if (item.settings) return null;
+          return { selectId: nb.id };
+        };
+        if (blankHere) {
+          if (nb.type === "divider") {
+            const tid = newBlockId();
+            apply(bs => Ops.replace(bs, cur.id, [nb, { id: tid, type: "text", html: "" }]), { focus: { key: `${tid}:html`, pos: "start" } });
+          } else {
+            apply(bs => Ops.replace(bs, cur.id, [nb]), { focus: after() });
+          }
+        } else {
+          apply(bs => Ops.insertAfter(bs, cur.id, [nb]), { focus: after() });
+        }
+        if (item.settings) setSettingsId(nb.id);
+      };
+
+      // --- 구조 연산 헬퍼 ---
+      const removeBlockKeepOne = (bs, id) => {
+        const out = Ops.remove(bs, id);
+        return out.length ? out : [createEmptyBlock("text")];
+      };
+
+      const duplicateBlock = (id) => {
+        flushPending();
+        if (!getBlock(id)) return;
+        const cid = newBlockId();
+        const keyMap = {};
+        apply(bs => {
+          const cur = bs.find(x => x.id === id);
+          if (!cur) return bs;
+          const clone = JSON.parse(JSON.stringify(cur));
+          clone.id = cid;
+          delete clone._uploading;
+          if (clone.type === "list") {
+            clone.items = clone.items.map(it => {
+              if (!keyMap[it._k]) keyMap[it._k] = newItemKey();
+              return { ...it, _k: keyMap[it._k] };
+            });
+          }
+          return Ops.insertAfter(bs, id, [clone]);
+        }, { focus: { blockId: cid, edge: "end" } });
+      };
+
+      const currentFocusSel = () => {
+        const a = document.activeElement;
+        const f = a && a.closest ? a.closest("[data-fkey]") : null;
+        return f ? { key: f.getAttribute("data-fkey"), pos: caretOffset(f) } : null;
+      };
+
+      const moveBlockBy = (id, d) => {
+        const bs = blocksRef.current;
+        const i = Ops.index(bs, id);
+        const j = i + d;
+        if (i < 0 || j < 0 || j >= bs.length) return;
+        flushPending();
+        const sel = currentFocusSel();
+        apply(x => Ops.move(x, id, d < 0 ? i - 1 : i + 2), { focus: sel || { selectId: id } });
+      };
+
+      const deleteBlock = (id, selectNext) => {
+        flushPending();
+        const bs = blocksRef.current;
+        const i = Ops.index(bs, id);
+        if (i < 0) return;
+        const next = bs[i + 1] || bs[i - 1];
+        setSettingsId(s => (s === id ? null : s));
+        apply(x => removeBlockKeepOne(x, id), { focus: selectNext && next ? { selectId: next.id } : null });
+        if (!selectNext || !next) setSelectedId(null);
+      };
+
+      // flush 직후 blocksRef 는 아직 갱신 전 → 내용은 updater 안의 최신 블록으로 계산 (§7-2)
+      const convertTo = (id, to, opt, edge) => {
+        flushPending();
+        if (!getBlock(id)) return;
+        apply(bs => Ops.update(bs, id, cur => convertBlock(cur, to, opt || {})), { focus: { blockId: id, edge: edge || "end" } });
+      };
+
+      ed.toggleChecked = (id, k) => {
+        flushPending();
+        apply(bs => Ops.update(bs, id, b => ({ ...b, items: b.items.map(it => it._k === k ? { ...it, checked: !it.checked } : it) })), { focus: null });
+      };
+
+      // --- Backspace (맨 앞) — §2.2 + §7-7 ---
+      const backspaceAtStart = (meta, el, b) => {
+        const bs = blocksRef.current;
+        const i = Ops.index(bs, b.id);
+        const prev = bs[i - 1];
+        if (meta.itemKey) {
+          if (meta.field === "strong") return false;
+          return listExtract(meta, el, b);
+        }
+        if (b.type === "text") {
+          const cur = readFieldValue(el, "rich");
+          if (!prev) {
+            if (isBlankHtml(cur) && bs.length > 1) {
+              const nx = bs[i + 1];
+              flushPending();
+              const nk = fieldsOf(nx)[0];
+              apply(x => Ops.remove(x, b.id), { focus: nk ? { key: nk, pos: "start" } : { selectId: nx.id } });
+              return true;
+            }
+            return false;
+          }
+          flushPending();
+          if (MERGEABLE_TYPES.has(prev.type)) {
+            const pk = fieldsOf(prev)[0];
+            const pel = keyEl(pk);
+            if (prev.type === "heading") {
+              const pt = pel ? readFieldValue(pel, "plain") : (prev.text || "");
+              const merged = pt + htmlToText(cur).replace(/\n/g, " ");
+              apply(x => Ops.remove(Ops.update(x, prev.id, p => ({ ...p, text: merged })), b.id), { focus: { key: pk, pos: pt.length } });
+            } else {
+              const ph = pel ? readFieldValue(pel, "rich") : (prev.html || "");
+              const off = htmlToText(ph).length;
+              const merged = cleanRich(ph + cur);
+              apply(x => Ops.remove(Ops.update(x, prev.id, p => ({ ...p, html: merged })), b.id), { focus: { key: pk, pos: off } });
+            }
+            return true;
+          }
+          if (prev.type === "list" && prev.items.length) {
+            // 목록에서 빼낸 항목 되돌리기 경로 (§7-9): 마지막 항목 끝에 붙임
+            const last = prev.items[prev.items.length - 1];
+            const lk = `${prev.id}:item:${last._k}`;
+            const lel = keyEl(lk);
+            const lh = lel ? readFieldValue(lel, "rich") : (last.text || "");
+            const off = htmlToText(lh).length + (last.strong ? htmlToText(last.strong).length : 0);
+            apply(x => Ops.remove(Ops.update(x, prev.id, p => ({
+              ...p, items: p.items.map(it => it._k === last._k ? { ...it, text: cleanRich(lh + cur) } : it),
+            })), b.id), { focus: { key: lk, pos: last.strong ? htmlToText(lh).length : off } });
+            return true;
+          }
+          if (isBlankHtml(cur)) {
+            const pks = fieldsOf(prev);
+            apply(x => Ops.remove(x, b.id), { focus: pks.length ? { key: pks[pks.length - 1], pos: "end" } : { selectId: prev.id } });
+            return true;
+          }
+          selectBlock(prev.id);
+          return true;
+        }
+        if (b.type === "heading" || b.type === "quote" || b.type === "callout") {
+          convertTo(b.id, "text", null, "start");
+          return true;
+        }
+        if (b.type === "toggle") {
+          if (meta.field === "summary") {
+            convertTo(b.id, "text", null, "start");
+          } else {
+            focusKey(`${b.id}:summary`, "end");
+          }
+          return true;
+        }
+        if (b.type === "code") {
+          if (readFieldValue(el, "code") === "") {
+            convertTo(b.id, "text", null, "start");
+          } else if (prev) {
+            selectBlock(prev.id);
+          }
+          return true;
+        }
+        if (b.type === "image" && meta.field === "caption") {
+          selectBlock(b.id);
+          return true;
+        }
+        return false;
+      };
+
+      // 목록 항목 맨 앞 Backspace → 그 항목을 text 로 빼냄
+      const listExtract = (meta, el, b) => {
+        const cur = readFieldValue(el, "rich");
+        const k = meta.itemKey;
+        const newId = newBlockId();
+        const afterId = newBlockId();
+        flushPending();
+        apply(bs => {
+          const lb = bs.find(x => x.id === b.id);
+          if (!lb) return bs;
+          const i = lb.items.findIndex(it => it._k === k);
+          if (i < 0) return bs;
+          const it = lb.items[i];
+          const html = it.strong ? cleanRich(`<strong>${it.strong}</strong> ${cur}`) : cur;
+          const before = lb.items.slice(0, i);
+          const after = lb.items.slice(i + 1);
+          const parts = [];
+          if (before.length) parts.push({ ...lb, items: before });
+          parts.push({ id: newId, type: "text", html });
+          if (after.length) parts.push({ ...lb, id: before.length ? afterId : lb.id, items: after });
+          return Ops.replace(bs, b.id, parts);
+        }, { focus: { key: `${newId}:html`, pos: "start" } });
+        return true;
+      };
+
+      // --- Delete (맨 끝) ---
+      const deleteAtEnd = (meta, el, b) => {
+        if (meta.itemKey || !MERGEABLE_TYPES.has(b.type)) return false;
+        const bs = blocksRef.current;
+        const i = Ops.index(bs, b.id);
+        const next = bs[i + 1];
+        if (!next) return false;
+        flushPending();
+        if (!MERGEABLE_TYPES.has(next.type)) { selectBlock(next.id); return true; }
+        const nk = fieldsOf(next)[0];
+        const nel = keyEl(nk);
+        const nextHtml = next.type === "heading"
+          ? escapeHtml(nel ? readFieldValue(nel, "plain") : next.text)
+          : (nel ? readFieldValue(nel, "rich") : next.html);
+        const k = meta.fkey;
+        if (b.type === "heading") {
+          const t = readFieldValue(el, "plain");
+          apply(x => Ops.remove(Ops.update(x, b.id, p => ({ ...p, text: t + htmlToText(nextHtml).replace(/\n/g, " ") })), next.id), { focus: { key: k, pos: t.length } });
+        } else {
+          const h = readFieldValue(el, "rich");
+          apply(x => Ops.remove(Ops.update(x, b.id, p => ({ ...p, html: cleanRich(h + nextHtml) })), next.id), { focus: { key: k, pos: htmlToText(h).length } });
+        }
+        return true;
+      };
+
+      // --- 방향키 이동 ---
+      const navigate = (fkey, dir) => {
+        const stops = navStops(blocksRef.current);
+        const i = stops.findIndex(s => s.key === fkey);
+        const j = i + dir;
+        if (i < 0 || j < 0 || j >= stops.length) return false;
+        const t = stops[j];
+        if (t.key) return focusKey(t.key, dir < 0 ? "end" : "start");
+        selectBlock(t.blockId);
+        return true;
+      };
+
+      // --- Enter (beforeinput 경로만 — §7-1) ---
+      ed.onFieldEnter = (meta, el, shift) => {
+        const s = slashRef.current;
+        if (s && s.fkey === meta.fkey) {
+          const res = filterSlash(s.query);
+          if (res.length) { chooseSlash(res[Math.min(s.index, res.length - 1)]); return; }
+          setSlash(null);
+        }
+        const b = getBlock(meta.blockId);
+        if (!b) return;
+        if (meta.itemKey) { listEnter(meta, el, b, shift); return; }
+        switch (b.type) {
+          case "text":
+          case "quote":
+            if (shift) { insertBrAtCaret(el); fireInput(el); return; }
+            splitRich(meta, el, b);
+            return;
+          case "heading":
+            if (!shift) splitHeading(meta, el, b);
+            return;
+          case "callout":
+            calloutLikeEnter(meta, el, b, shift);
+            return;
+          case "toggle":
+            if (meta.field === "summary") { if (!shift) focusKey(`${b.id}:html`, "end"); return; }
+            calloutLikeEnter(meta, el, b, shift);
+            return;
+          case "code": {
+            const r = getSelRange(el);
+            if (!r) return;
+            const afterText = rangeAfter(el, r).toString();
+            insertPlainAtCaret(el, afterText === "" ? "\n\n" : "\n");
+            if (afterText === "") setCaret(el, caretOffset(el) - 1);
+            fireInput(el);
+            return;
+          }
+          case "image":
+            if (meta.field === "caption") {
+              const nid = newBlockId();
+              flushPending();
+              apply(bs => Ops.insertAfter(bs, b.id, [{ id: nid, type: "text", html: "" }]), { focus: { key: `${nid}:html`, pos: "start" } });
+            }
+            return;
+          default:
+            return;
+        }
+      };
+
+      const splitRich = (meta, el, b) => {
+        const full = readFieldValue(el, "rich");
+        const nid = newBlockId();
+        if (isCaretAtStart(el) && !isBlankHtml(full)) {
+          flushPending();
+          apply(bs => Ops.insertBefore(bs, b.id, [{ id: nid, type: "text", html: "" }]), { focus: { key: meta.fkey, pos: "start" } });
+          return;
+        }
+        const [rb, ra] = splitAtCaret(el);
+        const before = cleanRich(rb), after = cleanRich(ra);
+        flushPending();
+        apply(bs => Ops.insertAfter(Ops.update(bs, b.id, p => ({ ...p, [meta.field]: before })), b.id, [{ id: nid, type: "text", html: after }]),
+          { focus: { key: `${nid}:html`, pos: "start" } });
+      };
+
+      const splitHeading = (meta, el, b) => {
+        const t = readFieldValue(el, "plain");
+        const off = caretOffset(el);
+        const nid = newBlockId();
+        flushPending();
+        if (off === 0 && t) {
+          apply(bs => Ops.insertBefore(bs, b.id, [{ id: nid, type: "text", html: "" }]), { focus: { key: meta.fkey, pos: "start" } });
+          return;
+        }
+        const before = t.slice(0, off), after = t.slice(off);
+        apply(bs => Ops.insertAfter(Ops.update(bs, b.id, p => ({ ...p, text: before })), b.id, [{ id: nid, type: "text", html: escapeHtml(after) }]),
+          { focus: { key: `${nid}:html`, pos: "start" } });
+      };
+
+      // 콜아웃·토글 본문: Enter = 줄바꿈, 끝의 빈 줄에서 Enter = 블록 밖으로
+      const calloutLikeEnter = (meta, el, b, shift) => {
+        const endsEmptyLine = /<br\s*\/?>\s*<br\s*\/?>\s*$/i.test(el.innerHTML);
+        if (!shift && isCaretAtEnd(el) && endsEmptyLine) {
+          const lcb = lastMeaningfulChild(el);
+          if (lcb && lcb.nodeName === "BR") el.removeChild(lcb);
+          fireInput(el);
+          const nid = newBlockId();
+          flushPending();
+          apply(bs => Ops.insertAfter(bs, b.id, [{ id: nid, type: "text", html: "" }]), { focus: { key: `${nid}:html`, pos: "start" } });
+          return;
+        }
+        insertBrAtCaret(el);
+        fireInput(el);
+      };
+
+      const listEnter = (meta, el, b, shift) => {
+        if (meta.field === "strong") { focusKey(`${b.id}:item:${meta.itemKey}`, "start"); return; }
+        if (shift) { insertBrAtCaret(el); fireInput(el); return; }
+        const cur = readFieldValue(el, "rich");
+        const k = meta.itemKey;
+        const items = b.items;
+        const i = items.findIndex(it => it._k === k);
+        if (i < 0) return;
+        const it = items[i];
+        const nid = newBlockId();
+        const afterId = newBlockId();
+        if (isBlankHtml(cur) && !it.strong) {
+          flushPending();
+          apply(bs => {
+            const lb = bs.find(x => x.id === b.id);
+            if (!lb) return bs;
+            const idx = lb.items.findIndex(x => x._k === k);
+            if (idx < 0) return bs;
+            const before = lb.items.slice(0, idx), after = lb.items.slice(idx + 1);
+            const parts = [];
+            if (before.length) parts.push({ ...lb, items: before });
+            parts.push({ id: nid, type: "text", html: "" });
+            if (after.length) parts.push({ ...lb, id: before.length ? afterId : lb.id, items: after });
+            return Ops.replace(bs, b.id, parts);
+          }, { focus: { key: `${nid}:html`, pos: "start" } });
+          return;
+        }
+        const nk = newItemKey();
+        const mk = (html) => (b.style === "todo" ? { _k: nk, text: html, checked: false } : { _k: nk, text: html });
+        if (isCaretAtStart(el) && !isBlankHtml(cur)) {
+          flushPending();
+          apply(bs => Ops.update(bs, b.id, lb => {
+            const idx = lb.items.findIndex(x => x._k === k);
+            if (idx < 0) return lb;
+            const its = lb.items.slice();
+            its.splice(idx, 0, mk(""));
+            return { ...lb, items: its };
+          }), { focus: { key: meta.fkey, pos: "start" } });
+          return;
+        }
+        const [rb, ra] = splitAtCaret(el);
+        const before = cleanRich(rb), after = cleanRich(ra);
+        flushPending();
+        apply(bs => Ops.update(bs, b.id, lb => {
+          const idx = lb.items.findIndex(x => x._k === k);
+          if (idx < 0) return lb;
+          const its = lb.items.slice();
+          its[idx] = { ...its[idx], text: before };
+          its.splice(idx + 1, 0, mk(after));
+          return { ...lb, items: its };
+        }), { focus: { key: `${b.id}:item:${nk}`, pos: "start" } });
+      };
+
+      // --- 필드 keydown ---
+      ed.onFieldKeyDown = (e, meta, el) => {
+        const ne = e.nativeEvent;
+        if (ne.isComposing || e.keyCode === 229) return;
+        const b = getBlock(meta.blockId);
+        if (!b || !el) return;
+        const mod = e.ctrlKey || e.metaKey;
+        const s = slashRef.current;
+        if (s && s.fkey === meta.fkey) {
+          const res = filterSlash(s.query);
+          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            e.preventDefault();
+            const n = Math.max(1, res.length);
+            setSlash(p => p ? { ...p, index: (p.index + (e.key === "ArrowDown" ? 1 : n - 1)) % n } : p);
+            return;
+          }
+          if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); setSlash(null); return; }
+          if (e.key === "Tab") { e.preventDefault(); if (res.length) chooseSlash(res[Math.min(s.index, res.length - 1)]); return; }
+          if (e.key === "ArrowLeft" || e.key === "ArrowRight") setTimeout(() => updateSlash(meta, el), 0);
+        }
+        if (e.key === "Escape") {
+          if (overlayOpenRef.current || toolbarApi.current.isLinkMode()) return;
+          const sel = document.getSelection();
+          e.preventDefault();
+          if (sel && !sel.isCollapsed) { sel.collapseToEnd(); return; }
+          flushPending();
+          selectBlock(b.id);
+          return;
+        }
+        if (e.key === "Tab" && !mod && !e.altKey) {
+          e.preventDefault();
+          if (meta.kind === "code" && !e.shiftKey) { insertPlainAtCaret(el, "  "); fireInput(el); }
+          return;
+        }
+        if (e.key === "Enter" && mod) {
+          e.preventDefault();
+          if (b.type === "code") {
+            const bs = blocksRef.current;
+            const nx = bs[Ops.index(bs, b.id) + 1];
+            if (nx) { focusBlockEdge(nx, "start"); return; }
+            const nid = newBlockId();
+            flushPending();
+            apply(x => Ops.insertAfter(x, b.id, [{ id: nid, type: "text", html: "" }]), { focus: { key: `${nid}:html`, pos: "start" } });
+          } else if (meta.itemKey && b.style === "todo") {
+            ed.toggleChecked(b.id, meta.itemKey);
+          }
+          return;
+        }
+        if (e.key === "Backspace" && !mod && !e.altKey && !e.shiftKey) {
+          if (isCaretAtStart(el) && backspaceAtStart(meta, el, b)) e.preventDefault();
+          return;
+        }
+        if (e.key === "Delete" && !mod && !e.altKey) {
+          if (isCaretAtEnd(el) && deleteAtEnd(meta, el, b)) e.preventDefault();
+          return;
+        }
+        if ((e.key === "ArrowUp" || e.key === "ArrowDown") && !mod && !e.shiftKey && !e.altKey) {
+          const sel = document.getSelection();
+          if (sel && !sel.isCollapsed) return;
+          const info = caretLineInfo(el);
+          if (e.key === "ArrowUp" && info.first) { if (navigate(meta.fkey, -1)) e.preventDefault(); }
+          else if (e.key === "ArrowDown" && info.last) {
+            if (navigate(meta.fkey, +1)) e.preventDefault();
+            else if (b.type === "code") {
+              e.preventDefault();
+              const nid = newBlockId();
+              flushPending();
+              apply(x => Ops.insertAfter(x, b.id, [{ id: nid, type: "text", html: "" }]), { focus: { key: `${nid}:html`, pos: "start" } });
+            }
+          }
+        }
+      };
+
+      // --- 붙여넣기 ---
+      ed.onFieldPaste = (e, meta, el) => {
+        e.preventDefault();
+        const cd = e.clipboardData;
+        if (!cd || !el) return;
+        const b = getBlock(meta.blockId);
+        if (!b) return;
+        const text = cd.getData("text/plain") || "";
+        const html = cd.getData("text/html") || "";
+        // Office 계열은 텍스트와 함께 비트맵도 넣는다 → 텍스트가 있으면 텍스트 우선
+        const files = Array.from(cd.files || []).filter(f => /^image\//.test(f.type));
+        if (files.length && !text.trim()) { uploadFilesAfter(b.id, files); return; }
+        if (meta.kind === "code") { insertPlainAtCaret(el, text.replace(/\r\n?/g, "\n").replace(/\t/g, "  ")); fireInput(el); return; }
+        if (meta.kind === "plain") { insertPlainAtCaret(el, text.replace(/\s*\r?\n\s*/g, " ")); fireInput(el); return; }
+        const trimmed = text.trim();
+        const sel = document.getSelection();
+        if (/^https?:\/\/\S+$/.test(trimmed) && sel && !sel.isCollapsed && safeHref(trimmed) !== "#") {
+          document.execCommand("createLink", false, trimmed);
+          el.querySelectorAll("a").forEach(a => {
+            if (/^https?:/i.test(a.getAttribute("href") || "")) { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener noreferrer"); }
+          });
+          fireInput(el);
+          return;
+        }
+        const yt = youtubeIdFromUrl(trimmed);
+        if (yt && b.type === "text" && isBlankHtml(readFieldValue(el, "rich"))) {
+          flushPending();
+          const nb = createEmptyBlock("youtube", { videoId: yt });
+          apply(bs => Ops.replace(bs, b.id, [nb]), { focus: { selectId: nb.id } });
+          toast.success("유튜브 링크를 미디어 블록으로 바꿨습니다", "다른 형태가 필요하면 Ctrl+Z");
+          return;
+        }
+        const htmlSegs = html ? segmentsFromHtml(html) : [];
+        const segs = htmlSegs.length ? htmlSegs : segmentsFromText(text);
+        if (!segs.length) return;
+        if (segs.length === 1 && segs[0].type === "text") {
+          document.execCommand("insertHTML", false, segs[0].html);
+          fireInput(el);
+          return;
+        }
+        // 콜아웃·인용·토글·목록 note: 한 블록 안에 <br> 로 이어 붙임 (§7-8)
+        if (["callout", "quote", "toggle"].includes(b.type) || (meta.itemKey && meta.field !== "text")) {
+          document.execCommand("insertHTML", false, segs.map(segHtml).filter(h => !isBlankHtml(h)).join("<br>"));
+          fireInput(el);
+          return;
+        }
+        const [rb, ra] = splitAtCaret(el);
+        const tail = cleanRich(ra);
+        if (meta.itemKey) {
+          // 목록: 세그먼트마다 항목
+          const k = meta.itemKey;
+          const htmls = segs.map(segHtml).filter(h => !isBlankHtml(h));
+          const first = cleanRich(rb + (htmls[0] || ""));
+          const rest = htmls.slice(1);
+          const nks = rest.map(() => newItemKey());
+          flushPending();
+          apply(bs => Ops.update(bs, b.id, lb => {
+            const idx = lb.items.findIndex(x => x._k === k);
+            if (idx < 0) return lb;
+            const its = lb.items.slice();
+            const mk = (h, nk) => (lb.style === "todo" ? { _k: nk, text: h, checked: false } : { _k: nk, text: h });
+            its[idx] = { ...its[idx], text: rest.length ? first : cleanRich(first + tail) };
+            rest.forEach((h, j) => its.splice(idx + 1 + j, 0, mk(j === rest.length - 1 ? cleanRich(h + tail) : h, nks[j])));
+            return { ...lb, items: its };
+          }), { focus: { key: rest.length ? `${b.id}:item:${nks[nks.length - 1]}` : meta.fkey, pos: "end" } });
+          return;
+        }
+        // text 블록 (heading 은 plain 경로)
+        let curHtml = cleanRich(rb);
+        let rest = segs;
+        if (segs[0].type === "text") { curHtml = cleanRich(rb + segs[0].html); rest = segs.slice(1); }
+        const newBlocks = segsToBlocks(rest);
+        if (!isBlankHtml(tail)) {
+          const last = newBlocks[newBlocks.length - 1];
+          if (last && last.type === "text") last.html = cleanRich(last.html + tail);
+          else newBlocks.push({ id: newBlockId(), type: "text", html: tail });
+        }
+        const lastB = newBlocks[newBlocks.length - 1];
+        const lks = lastB ? fieldsOf(lastB) : [];
+        flushPending();
+        apply(bs => {
+          if (isBlankHtml(curHtml) && newBlocks.length) return Ops.replace(bs, b.id, newBlocks);
+          return Ops.insertAfter(Ops.update(bs, b.id, p => ({ ...p, html: curHtml })), b.id, newBlocks);
+        }, { focus: lks.length ? { key: lks[lks.length - 1], pos: "end" } : (lastB ? { selectId: lastB.id } : null) });
+      };
+
+      // --- 이미지 업로드 ---
+      // removeOnFail: 붙여넣기·드롭으로 만든 자리표시 블록만 실패 시 제거
+      const uploadOne = (id, file, removeOnFail) => {
+        uploadsRef.current += 1;
+        return uploadPortfolioImage(token, file)
+          .then(data => {
+            const patch = { url: data.url, width: data.width || null };
+            apply(bs => {
+              if (!bs.some(x => x.id === id)) {
+                // 업로드 중 블록이 사라졌으면(삭제·실행취소) 문서 끝에 살려 둔다
+                return [...bs, { id, type: "image", alt: "", caption: "", ...patch }];
+              }
+              return Ops.update(bs, id, b => {
+                const { _uploading, ...rest } = b;
+                return { ...rest, ...patch };
+              });
+            }, { history: "push", focus: null });
+          })
+          .catch(err => {
+            apply(bs => (removeOnFail ? Ops.remove(bs, id) : bs), { history: "none", focus: null });
+            toast.error("이미지 업로드 실패", err.message === "UNAUTHORIZED" ? "인증 만료 — 다시 로그인하세요" : err.message);
+          })
+          .finally(() => { uploadsRef.current = Math.max(0, uploadsRef.current - 1); });
+      };
+      const uploadFilesAfter = (afterId, files) => {
+        flushPending();
+        let prevId = afterId;
+        files.forEach(file => {
+          const id = newBlockId();
+          const at = prevId;
+          apply(bs => Ops.insertAfter(bs, at, [{ id, type: "image", url: "", alt: "", caption: "", width: null, _uploading: true }]), { history: "none", focus: null });
+          prevId = id;
+          uploadOne(id, file, true);
+        });
+      };
+      // 기존 빈 이미지 블록에 업로드 — 블록은 히스토리에 그대로 두고, 진행 표시는 ImageBody 로컬 상태로
+      ed.uploadInto = (id, file) => {
+        flushPending();
+        return uploadOne(id, file, false);
+      };
+      ed.setImageUrl = (id, url) => {
+        const u = String(url || "").trim();
+        if (!/^https?:\/\//i.test(u)) { toast.warning("이미지 URL", "http(s):// 로 시작하는 주소를 넣어 주세요."); return; }
+        flushPending();
+        apply(bs => Ops.update(bs, id, b => ({ ...b, url: u })), { focus: { selectId: id } });
+      };
+      ed.onFieldDrop = (e, meta) => {
+        const files = Array.from((e.dataTransfer && e.dataTransfer.files) || []).filter(f => /^image\//.test(f.type));
+        e.preventDefault();
+        e.stopPropagation();
+        if (files.length) uploadFilesAfter(meta.blockId, files);
+      };
+
+      // 블록 사이로 파일 드롭
+      const rowIndexAtY = (y) => {
+        const bs = blocksRef.current;
+        let idx = bs.length;
+        for (let i = 0; i < bs.length; i++) {
+          const el = rowEls.current.get(bs[i].id);
+          if (!el) continue;
+          const r = el.getBoundingClientRect();
+          if (y < r.top + r.height / 2) { idx = i; break; }
+        }
+        return idx;
+      };
+      const onContainerDragOver = (e) => {
+        if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes("Files")) e.preventDefault();
+      };
+      const onContainerDrop = (e) => {
+        const files = Array.from((e.dataTransfer && e.dataTransfer.files) || []).filter(f => /^image\//.test(f.type));
+        if (!files.length) return;
+        e.preventDefault();
+        const idx = rowIndexAtY(e.clientY);
+        const bs = blocksRef.current;
+        uploadFilesAfter(idx === 0 ? null : bs[idx - 1].id, files);
+      };
+
+      // --- 드래그 정렬 (핸들) ---
+      const computeDrop = (y) => {
+        const bs = blocksRef.current;
+        const idx = rowIndexAtY(y);
+        const cRect = containerRef.current.getBoundingClientRect();
+        let lineY;
+        if (idx < bs.length) {
+          const el = rowEls.current.get(bs[idx].id);
+          lineY = el ? el.getBoundingClientRect().top - cRect.top - 2 : 0;
+        } else {
+          const el = rowEls.current.get(bs[bs.length - 1].id);
+          lineY = el ? el.getBoundingClientRect().bottom - cRect.top + 1 : 0;
+        }
+        return { idx, lineY };
+      };
+      const endDrag = (commit) => {
+        const d = dragRef.current;
+        dragRef.current = null;
+        document.body.classList.remove("bx-dragging");
+        if (d && d.raf) cancelAnimationFrame(d.raf);
+        setDrag(null);
+        if (commit && d && d.started && d.idx != null) {
+          const id = d.id;
+          const to = d.idx;
+          apply(bs => Ops.move(bs, id, to), { focus: { selectId: id } });
+        }
+      };
+      const onHandleDown = (e, id) => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {}
+        dragRef.current = { id, x: e.clientX, y: e.clientY, lastY: e.clientY, started: false, idx: null, raf: 0, handle: e.currentTarget };
+      };
+      const onHandleMove = (e) => {
+        const d = dragRef.current;
+        if (!d) return;
+        d.lastY = e.clientY;
+        if (!d.started) {
+          if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 4) return;
+          d.started = true;
+          flushPending();
+          setMenu(null);
+          setSlash(null);
+          document.body.classList.add("bx-dragging");
+          const tick = () => {
+            const dd = dragRef.current;
+            if (!dd) return;
+            if (dd.lastY < 60) window.scrollBy(0, -12);
+            else if (dd.lastY > window.innerHeight - 60) window.scrollBy(0, 12);
+            const { idx, lineY } = computeDrop(dd.lastY);
+            dd.idx = idx;
+            setDrag(p => (p && p.idx === idx && p.lineY === lineY ? p : { id: dd.id, idx, lineY }));
+            dd.raf = requestAnimationFrame(tick);
+          };
+          d.raf = requestAnimationFrame(tick);
+        }
+      };
+      const onHandleUp = (e, id) => {
+        const d = dragRef.current;
+        if (!d) return;
+        if (d.started) { endDrag(true); return; }
+        dragRef.current = null;
+        flushPending();
+        const r = e.currentTarget.getBoundingClientRect();
+        setSlash(null);
+        setMenu({ id, top: r.bottom + 4, left: r.left, sub: false });
+      };
+      React.useEffect(() => {
+        if (!drag) return;
+        const onKey = (e) => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); endDrag(false); } };
+        window.addEventListener("keydown", onKey, true);
+        return () => window.removeEventListener("keydown", onKey, true);
+      }, [!!drag]);
+
+      // --- + 버튼: 아래에 빈 text + "/" (§7-13) ---
+      const addBelow = (id) => {
+        flushPending();
+        const b = getBlock(id);
+        const typeSlash = () => { document.execCommand("insertText", false, "/"); };
+        const own = keyEl(`${id}:html`);
+        if (b && b.type === "text" && own && isBlankHtml(own.innerHTML)) {
+          setSelectedId(null);
+          setCaret(own, "start");
+          typeSlash();
+          return;
+        }
+        const nid = newBlockId();
+        apply(bs => Ops.insertAfter(bs, id, [{ id: nid, type: "text", html: "" }]), { focus: { key: `${nid}:html`, pos: "start", then: typeSlash } });
+      };
+
+      // 본문 아래 빈 곳 클릭 → 빈 text 확보
+      const onTailClick = () => {
+        const bs = blocksRef.current;
+        const last = bs[bs.length - 1];
+        if (last && last.type === "text" && isBlankHtml(last.html)) { focusKey(`${last.id}:html`, "start"); return; }
+        const nid = newBlockId();
+        flushPending();
+        apply(x => [...x, { id: nid, type: "text", html: "" }], { focus: { key: `${nid}:html`, pos: "start" } });
+      };
+
+      // --- 컨테이너 keydown: 전역 단축키 + 선택 모드 ---
+      const onContainerKeyDown = (e) => {
+        const ne = e.nativeEvent;
+        if (ne.isComposing || e.keyCode === 229) return;
+        const tgt = e.target;
+        if (/^(INPUT|TEXTAREA|SELECT)$/.test(tgt.tagName)) return;
+        if (!containerRef.current || !containerRef.current.contains(tgt)) return;
+        const field = tgt.closest ? tgt.closest("[data-fkey]") : null;
+        const mod = e.ctrlKey || e.metaKey;
+        const k = (e.key || "").toLowerCase();
+        if (mod && !e.altKey && k === "z") { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
+        if (mod && !e.altKey && k === "y") { e.preventDefault(); redo(); return; }
+        const curId = field ? parseFieldKey(field.getAttribute("data-fkey")).blockId : selectedId;
+        if (mod && !e.shiftKey && k === "d") { e.preventDefault(); if (curId) duplicateBlock(curId); return; }
+        if (mod && e.shiftKey && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
+          e.preventDefault();
+          if (curId) moveBlockBy(curId, e.key === "ArrowUp" ? -1 : 1);
+          return;
+        }
+        if (field) {
+          const kind = field.getAttribute("data-kind");
+          if (mod && !e.altKey) {
+            if (kind === "rich") {
+              if (!e.shiftKey && k === "b") { e.preventDefault(); execFormat(field, "bold"); return; }
+              if (!e.shiftKey && k === "i") { e.preventDefault(); execFormat(field, "italic"); return; }
+              if (!e.shiftKey && k === "u") { e.preventDefault(); execFormat(field, "underline"); return; }
+              if (e.shiftKey && k === "s") { e.preventDefault(); execFormat(field, "strikeThrough"); return; }
+              if (!e.shiftKey && k === "e") { e.preventDefault(); toggleWrap(field, "CODE"); return; }
+              if (e.shiftKey && k === "h") { e.preventDefault(); toggleWrap(field, "MARK"); return; }
+              if (!e.shiftKey && k === "k") { e.preventDefault(); toolbarApi.current.openLink(); return; }
+            } else if (["b", "i", "u", "e", "k"].includes(k)) {
+              e.preventDefault(); // plain/code 필드: 브라우저 기본 서식·주소창 단축키 차단
+              return;
+            }
+            if (!e.shiftKey && k === "a") {
+              const s = document.getSelection();
+              const len = (field.textContent || "").length;
+              if (len === 0 || (s && s.toString().length >= len)) {
+                e.preventDefault();
+                flushPending();
+                selectBlock(curId);
+              }
+            }
+          }
+          return;
+        }
+        if (!selectedId || tgt !== containerRef.current) return;
+        switch (e.key) {
+          case "Backspace":
+          case "Delete":
+            e.preventDefault();
+            if (e.repeat) return; // 꾹 누름 연속 삭제 방지 (§7-7)
+            deleteBlock(selectedId, true);
+            return;
+          case "ArrowUp":
+          case "ArrowDown": {
+            e.preventDefault();
+            const bs = blocksRef.current;
+            const i = Ops.index(bs, selectedId);
+            const j = i + (e.key === "ArrowUp" ? -1 : 1);
+            if (j >= 0 && j < bs.length) selectBlock(bs[j].id);
+            return;
+          }
+          case "Enter": {
+            e.preventDefault();
+            const b = getBlock(selectedId);
+            if (!b) return;
+            const ks = fieldsOf(b);
+            if (ks.length) focusKey(ks[ks.length - 1], "end");
+            else if (SETTINGS_TYPES.has(b.type)) setSettingsId(b.id);
+            return;
+          }
+          case "Escape":
+            if (overlayOpenRef.current) return;
+            e.preventDefault();
+            setSelectedId(null);
+            return;
+          default:
+            return;
+        }
+      };
+
+      // --- 설정 패널 ---
+      const closeSettings = React.useCallback(() => setSettingsId(null), []);
+      const renderSettings = () => {
+        if (!settingsId) return null;
+        const block = blocks.find(b => b.id === settingsId);
+        if (!block) return null;
+        // 패널은 렌더 시점 block 을 펼쳐 넘김 → 그 시점과 달라진 필드만 최신 블록에 반영 (비동기 업로드 후 덮어쓰기 방지)
+        const sid = settingsId;
+        const snap = block;
+        const onChange = (updated) => apply(bs => Ops.update(bs, sid, cur => {
+          const patch = {};
+          Object.keys(updated).forEach(k => { if (updated[k] !== snap[k]) patch[k] = updated[k]; });
+          return Object.keys(patch).length ? { ...cur, ...patch } : cur;
+        }), { history: "coalesce", key: "panel:" + sid, focus: null });
+        switch (block.type) {
+          case "image":    return <ImageBlockEdit    block={block} onChange={onChange} token={token} onClose={closeSettings} />;
+          case "youtube":  return <YoutubeBlockEdit  block={block} onChange={onChange} token={token} onClose={closeSettings} />;
+          case "button":   return <ButtonBlockEdit   block={block} onChange={onChange}               onClose={closeSettings} />;
+          case "cardgrid": return <CardgridBlockEdit block={block} onChange={onChange} token={token} onClose={closeSettings} />;
+          case "heading":  return <HeadingBlockEdit  block={block} onChange={onChange}               onClose={closeSettings} />;
+          case "list":     return <ListBlockEdit     block={block} onChange={onChange}               onClose={closeSettings} />;
+          case "callout":  return <CalloutBlockEdit  block={block} onChange={onChange}               onClose={closeSettings} />;
+          case "code":     return <CodeBlockEdit     block={block} onChange={onChange}               onClose={closeSettings} />;
+          default: return null;
+        }
+      };
+
+      // --- 블록 메뉴 ---
+      const CONVERT_TARGETS = [
+        ["text", "텍스트", {}], ["heading", "제목 1", { level: 2 }], ["heading", "제목 2", { level: 3 }], ["heading", "제목 3", { level: 4 }],
+        ["list", "글머리 목록", { style: "disc" }], ["list", "번호 목록", { style: "decimal" }], ["list", "할 일 목록", { style: "todo" }],
+        ["toggle", "토글", {}], ["quote", "인용", {}], ["callout", "콜아웃", {}], ["code", "코드", {}],
+      ];
+      React.useEffect(() => {
+        if (!menu) return;
+        const onKey = (e) => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); setMenu(null); } };
+        window.addEventListener("keydown", onKey, true);
+        return () => window.removeEventListener("keydown", onKey, true);
+      }, [!!menu]);
+      const renderMenu = () => {
+        if (!menu) return null;
+        const b = blocks.find(x => x.id === menu.id);
+        if (!b) return null;
+        const i = blocks.indexOf(b);
+        const close = () => setMenu(null);
+        const top = Math.min(menu.top, window.innerHeight - (menu.sub ? 420 : 260));
+        return (
+          <React.Fragment>
+            <div className="bx-menu-backdrop" data-bx-overlay="true" onMouseDown={close} />
+            <div className="bx-menu" data-bx-overlay="true" style={{ top: Math.max(8, top), left: menu.left }}>
+              {menu.sub ? (
+                <React.Fragment>
+                  <button className="bx-menu-item" onClick={() => setMenu({ ...menu, sub: false })}>← 전환</button>
+                  {CONVERT_TARGETS.map(([to, label, opt]) => (
+                    <button key={label} className="bx-menu-item" onClick={() => { close(); convertTo(b.id, to, opt); }}>{label}</button>
+                  ))}
+                </React.Fragment>
+              ) : (
+                <React.Fragment>
+                  {CONVERTIBLE_TYPES.has(b.type) && (
+                    <button className="bx-menu-item" onClick={() => setMenu({ ...menu, sub: true })}>⇄ 전환 <span className="sc">▸</span></button>
+                  )}
+                  <button className="bx-menu-item" onClick={() => { close(); duplicateBlock(b.id); }}>⧉ 복제 <span className="sc">Ctrl+D</span></button>
+                  <button className="bx-menu-item" disabled={i === 0} onClick={() => { close(); moveBlockBy(b.id, -1); }}>↑ 위로 <span className="sc">Ctrl+Shift+↑</span></button>
+                  <button className="bx-menu-item" disabled={i === blocks.length - 1} onClick={() => { close(); moveBlockBy(b.id, 1); }}>↓ 아래로 <span className="sc">Ctrl+Shift+↓</span></button>
+                  {SETTINGS_TYPES.has(b.type) && (
+                    <button className="bx-menu-item" onClick={() => { close(); setSettingsId(b.id); }}>⚙ 설정</button>
+                  )}
+                  <button className="bx-menu-item danger" onClick={() => { close(); deleteBlock(b.id, false); }}>🗑 삭제 <span className="sc">Del</span></button>
+                </React.Fragment>
+              )}
+            </div>
+          </React.Fragment>
+        );
+      };
+
+      // 블록 콘텐츠 key: 타입이 바뀌면 편집 필드를 새로 마운트
+      const bodyKey = (b) => b.type + ":" + (b.level || "") + ":" + (b.style || "");
+
       return (
         <React.Fragment>
-          <BlockInsertGap onInsert={() => setPickerAt(0)} />
-          {blocks.map((block, idx) => (
-            <React.Fragment key={block.id}>
-              <BlockEditWrapper
-                index={idx}
-                lastIndex={blocks.length - 1}
-                onMoveUp={() => moveBlock(idx, -1)}
-                onMoveDown={() => moveBlock(idx, +1)}
-                onDelete={() => deleteBlock(idx)}
-                onSettings={() => setSettingsIdx(idx)}
+          <div
+            ref={containerRef}
+            className="bx-editor"
+            tabIndex={-1}
+            onKeyDown={onContainerKeyDown}
+            onDragOver={onContainerDragOver}
+            onDrop={onContainerDrop}
+          >
+            {blocks.map(b => (
+              <div
+                key={b.id}
+                ref={el => { if (el) rowEls.current.set(b.id, el); else rowEls.current.delete(b.id); }}
+                className={"bx-row" + (selectedId === b.id ? " selected" : "") + (focusedId === b.id ? " focused" : "") + (drag && drag.id === b.id ? " dragging" : "")}
+                data-bid={b.id}
               >
-                <EditableBlockContent
-                  block={block}
-                  onChange={(updated) => updateBlockAt(idx, updated)}
-                />
-              </BlockEditWrapper>
-              <BlockInsertGap onInsert={() => setPickerAt(idx + 1)} />
-            </React.Fragment>
-          ))}
-          {blocks.length === 0 && (
-            <div className="text-center text-gray-400 py-8" style={{ fontSize: "0.9rem" }}>
-              블록이 없습니다 — 위 + 버튼으로 추가하세요.
+                <div className="bx-gutter">
+                  <button
+                    className="bx-add"
+                    title="아래에 블록 추가"
+                    aria-label="아래에 블록 추가"
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => addBelow(b.id)}
+                  >+</button>
+                  <button
+                    className="bx-handle"
+                    title="드래그: 이동 / 클릭: 메뉴"
+                    aria-label="블록 메뉴"
+                    onPointerDown={(e) => onHandleDown(e, b.id)}
+                    onPointerMove={onHandleMove}
+                    onPointerUp={(e) => onHandleUp(e, b.id)}
+                    onPointerCancel={() => endDrag(false)}
+                  >⋮⋮</button>
+                </div>
+                <BlockBody key={bodyKey(b)} block={b} ed={ed} />
+              </div>
+            ))}
+            {drag && <div className="bx-drop-line" style={{ top: drag.lineY }} />}
+            <div className="bx-tail" onClick={onTailClick} title="클릭해서 새 블록 추가" />
+          </div>
+
+          {slash && (
+            <div className="bx-menu bx-slash" data-bx-overlay="true"
+              style={slash.top + 330 <= window.innerHeight
+                ? { top: slash.top, left: Math.min(slash.left, window.innerWidth - 300) }
+                : { top: Math.max(8, slash.above - 324), left: Math.min(slash.left, window.innerWidth - 300) }}
+              onMouseDown={(e) => e.preventDefault()}
+            >
+              {slashResults.length === 0 ? (
+                <div className="bx-menu-empty">일치하는 블록 없음</div>
+              ) : slashResults.map((it, i) => (
+                <button
+                  key={it.id}
+                  className={"bx-menu-item" + (i === Math.min(slash.index, slashResults.length - 1) ? " active" : "")}
+                  onMouseEnter={() => setSlash(p => (p ? { ...p, index: i } : p))}
+                  onClick={() => chooseSlash(it)}
+                  ref={el => { if (el && i === slash.index) el.scrollIntoView({ block: "nearest" }); }}
+                >
+                  <span className="ic">{it.icon}</span>
+                  <span className="lb">{it.label}</span>
+                  {it.md && <span className="sc">{it.md}</span>}
+                </button>
+              ))}
             </div>
           )}
-          {pickerAt !== null && (
-            <BlockTypePicker
-              onPick={(type) => insertBlockAt(pickerAt, type)}
-              onCancel={closePicker}
-            />
+          {renderMenu()}
+          {renderSettings()}
+          <InlineToolbar containerRef={containerRef} apiRef={toolbarApi} />
+          {selectedId && !settingsId && (
+            <div className="bx-hint" data-bx-overlay="true">블록 선택됨 — Del 삭제 · Enter 편집 · Ctrl+D 복제 · Ctrl+Shift+↑↓ 이동 · Esc 해제</div>
           )}
-          {renderSettingsPanel()}
         </React.Fragment>
       );
     }
 
+    // --- 에디터 상태 리듀서 (post + history + dirty + rev — §7-11) ---
+    function stripUploading(bs) { return bs.filter(b => !b._uploading); }
+    // 히스토리 복원 시 진행 중 업로드 자리표시를 원래 앞 블록 뒤에 다시 끼움
+    function keepUploading(cur, restored) {
+      let out = restored;
+      cur.forEach((b, i) => {
+        if (!b._uploading || out.some(x => x.id === b.id)) return;
+        let anchor = null;
+        for (let j = i - 1; j >= 0; j--) { if (out.some(x => x.id === cur[j].id)) { anchor = cur[j].id; break; } }
+        out = anchor ? Ops.insertAfter(out, anchor, [b]) : (i === 0 ? [b, ...out] : [...out, b]);
+      });
+      return out;
+    }
+    function editorReducer(state, a) {
+      switch (a.type) {
+        case "LOAD":
+          return { post: a.post, past: [], future: [], dirty: false, rev: 0, lastKey: null, lastT: 0, restore: { n: 0, sel: null } };
+        case "APPLY": {
+          const prev = state.post.blocks;
+          const next = a.fn(prev);
+          if (next === prev) return state;
+          let past = state.past;
+          const coalesce = a.history === "coalesce" && state.lastKey === a.key && a.t - state.lastT < 1000;
+          if (a.history === "push" || (a.history === "coalesce" && !coalesce)) {
+            past = [...state.past, { blocks: stripUploading(prev), sel: a.sel }].slice(-100);
+          }
+          return {
+            ...state,
+            post: { ...state.post, blocks: next },
+            past,
+            future: a.history === "none" ? state.future : [],
+            dirty: true,
+            rev: state.rev + 1,
+            lastKey: a.history === "coalesce" ? a.key : (a.history === "none" ? state.lastKey : null),
+            lastT: a.history === "none" ? state.lastT : a.t,
+          };
+        }
+        case "UNDO":
+        case "REDO": {
+          const from = a.type === "UNDO" ? state.past : state.future;
+          if (!from.length) return state;
+          const entry = from[from.length - 1];
+          const rest = from.slice(0, -1);
+          const cur = { blocks: stripUploading(state.post.blocks), sel: a.sel };
+          return {
+            ...state,
+            post: { ...state.post, blocks: keepUploading(state.post.blocks, entry.blocks) },
+            past: a.type === "UNDO" ? rest : [...state.past, cur],
+            future: a.type === "UNDO" ? [...state.future, cur] : rest,
+            dirty: true,
+            rev: state.rev + 1,
+            lastKey: null,
+            restore: { n: state.restore.n + 1, sel: entry.sel },
+          };
+        }
+        case "META":
+          return { ...state, post: { ...state.post, ...a.patch }, dirty: true, rev: state.rev + 1, lastKey: null };
+        case "TOUCH":
+          return { ...state, dirty: true, rev: state.rev + 1 };
+        case "SAVED":
+          return {
+            ...state,
+            post: { ...state.post, status: a.status, publishedAt: a.publishedAt, updatedAt: a.updatedAt },
+            dirty: state.rev === a.rev ? false : state.dirty,
+          };
+        case "RESTORE_BACKUP":
+          return {
+            ...state,
+            post: { ...state.post, ...a.post, blocks: keepUploading(state.post.blocks, a.post.blocks) },
+            past: [...state.past, { blocks: stripUploading(state.post.blocks), sel: null }].slice(-100),
+            future: [],
+            dirty: true,
+            rev: state.rev + 1,
+            lastKey: null,
+            restore: { n: state.restore.n + 1, sel: null },
+          };
+        default:
+          return state;
+      }
+    }
+
+    // --- 로컬 백업 (§2.15, §7-3/4/5) ---
+    const BACKUP_PREFIX = "kji_post_backup:";
+    function serializePost(post) {
+      return {
+        title: post.title || "",
+        titleEmoji: post.titleEmoji || null,
+        subtitle: post.subtitle || "",
+        excerpt: post.excerpt || "",
+        coverImage: post.coverImage || null,
+        blocks: stripForSave(post.blocks || []),
+      };
+    }
+    function comparableJson(sp) {
+      return JSON.stringify({ ...sp, blocks: (sp.blocks || []).map(b => { const { id, ...r } = b; return r; }) });
+    }
+    function readBackup(key) {
+      try {
+        const raw = localStorage.getItem(BACKUP_PREFIX + key);
+        if (!raw) return null;
+        const v = JSON.parse(raw);
+        return v && v.post && Array.isArray(v.post.blocks) ? v : null;
+      } catch (_) { return null; }
+    }
+    function removeBackup(key) {
+      try { localStorage.removeItem(BACKUP_PREFIX + key); } catch (_) {}
+    }
+    function pruneBackups() {
+      try {
+        const cutoff = Date.now() - 30 * 24 * 3600 * 1000;
+        for (let i = localStorage.length - 1; i >= 0; i--) {
+          const k = localStorage.key(i);
+          if (!k || k.indexOf(BACKUP_PREFIX) !== 0) continue;
+          try {
+            const v = JSON.parse(localStorage.getItem(k));
+            if (!v || !v.savedAt || v.savedAt < cutoff) localStorage.removeItem(k);
+          } catch (_) { localStorage.removeItem(k); }
+        }
+      } catch (_) {}
+    }
+    function fmtTime(ts) {
+      const d = new Date(ts);
+      if (isNaN(d.getTime())) return "";
+      const p = (n) => String(n).padStart(2, "0");
+      return `${d.getMonth() + 1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+    }
+
     // --- PostEditorView (state 기반 — 라우트 아님) ---
-    // postId: null = 신규. 자동저장 없음 — SAVE / SAVE & PUBLISH 명시 버튼만.
+    // postId: null = 신규. 저장은 SAVE / SAVE & PUBLISH / Ctrl+S. 로컬 백업으로 유실 방지.
     function PostEditorView({ postId, onExit }) {
       const toast = useToast();
       const token = sessionStorage.getItem("admin_token");
 
-      const EMPTY_POST = {
-        title: "", titleEmoji: null, subtitle: "", excerpt: "",
-        coverImage: null, status: "draft", blocks: [],
-      };
+      const [state, dispatch] = React.useReducer(editorReducer, null, () => ({
+        post: postId ? null : {
+          title: "", titleEmoji: null, subtitle: "", excerpt: "",
+          coverImage: null, status: "draft", blocks: [createEmptyBlock("text")],
+        },
+        past: [], future: [], dirty: false, rev: 0, lastKey: null, lastT: 0, restore: { n: 0, sel: null },
+      }));
+      const stateRef = React.useRef(state);
+      stateRef.current = state;
+      const post = state.post;
 
-      const [post, setPost] = React.useState(postId ? null : EMPTY_POST);
       const [savedId, setSavedId] = React.useState(postId || null);
+      const savedIdRef = React.useRef(savedId);
+      savedIdRef.current = savedId;
       const [featured, setFeatured] = React.useState(false);
-      const [dirty, setDirty] = React.useState(false);
       const [saving, setSaving] = React.useState(false);
       const [loadError, setLoadError] = React.useState(false);
       const [coverUploading, setCoverUploading] = React.useState(false);
+      const [metaOpen, setMetaOpen] = React.useState(!postId);
+      const [preview, setPreview] = React.useState(false);
+      const [helpOpen, setHelpOpen] = React.useState(false);
+      const [helpSeen, setHelpSeen] = React.useState(() => { try { return localStorage.getItem("kji_editor_help_seen") === "1"; } catch (_) { return true; } });
+      const [backup, setBackup] = React.useState(null);
       const coverFileRef = React.useRef(null);
+      const baseUpdatedAtRef = React.useRef(null);
 
-      // 기존 포스트 로드 + featuredId 확인 (인덱스에서)
+      const registryRef = React.useRef(new Map());
+      const pendingFocusRef = React.useRef(null);
+      const pendingRef = React.useRef(new Map()); // fkey → { timer, apply }
+      const uploadsRef = React.useRef(0); // 진행 중 업로드 수 (저장 가드)
+
+      // --- 커밋 대기열 (§7-2) ---
+      const currentSel = () => {
+        const a = document.activeElement;
+        const f = a && a.closest ? a.closest("[data-fkey]") : null;
+        return f ? { key: f.getAttribute("data-fkey"), pos: caretOffset(f) } : null;
+      };
+      const apply = React.useCallback((fn, opts = {}) => {
+        if ("focus" in opts) pendingFocusRef.current = opts.focus;
+        dispatch({ type: "APPLY", fn, history: opts.history || "push", key: opts.key, sel: currentSel(), t: Date.now() });
+      }, []);
+      const runPending = (fkey) => {
+        const p = pendingRef.current.get(fkey);
+        if (!p) return;
+        clearTimeout(p.timer);
+        pendingRef.current.delete(fkey);
+        dispatch({ type: "APPLY", fn: p.apply, history: "coalesce", key: fkey, sel: p.sel, t: Date.now() });
+      };
+      const flushPending = React.useCallback(() => {
+        Array.from(pendingRef.current.keys()).forEach(runPending);
+      }, []);
+      const scheduleCommit = React.useCallback((meta, value) => {
+        const prev = pendingRef.current.get(meta.fkey);
+        if (prev) clearTimeout(prev.timer);
+        const fieldMeta = { blockId: meta.blockId, field: meta.field, itemKey: meta.itemKey };
+        pendingRef.current.set(meta.fkey, {
+          timer: setTimeout(() => runPending(meta.fkey), 400),
+          apply: (bs) => setFieldValue(bs, fieldMeta, value),
+          sel: prev ? prev.sel : currentSel(),
+        });
+      }, []);
+      const hasPending = React.useCallback((fkey) => pendingRef.current.has(fkey), []);
+      const undo = React.useCallback(() => { flushPending(); dispatch({ type: "UNDO", sel: currentSel() }); }, []);
+      const redo = React.useCallback(() => { flushPending(); dispatch({ type: "REDO", sel: currentSel() }); }, []);
+      React.useEffect(() => () => { pendingRef.current.forEach(p => clearTimeout(p.timer)); }, []);
+
+      const backupKey = () => savedIdRef.current || "new";
+
+      // 기존 포스트 로드 + featuredId 확인 + 백업 비교
       React.useEffect(() => {
-        if (!postId) return;
+        pruneBackups();
+        if (!postId) {
+          const bk = readBackup("new");
+          if (bk) setBackup(bk);
+          return;
+        }
         let cancelled = false;
         Promise.all([
           api("/api/posts/" + encodeURIComponent(postId)),
@@ -2097,9 +4361,16 @@
             setLoadError(true);
             return;
           }
-          setPost(postRes.data);
-          if (indexRes.ok && indexRes.data.featuredId === postId) {
-            setFeatured(true);
+          const p = postRes.data;
+          const blocks = normalizeBlocks(p.blocks);
+          const loaded = { ...p, blocks: blocks.length ? blocks : [createEmptyBlock("text")] };
+          baseUpdatedAtRef.current = p.updatedAt || null;
+          dispatch({ type: "LOAD", post: loaded });
+          if (indexRes.ok && indexRes.data.featuredId === postId) setFeatured(true);
+          const bk = readBackup(postId);
+          if (bk) {
+            if (comparableJson(bk.post) === comparableJson(serializePost(loaded))) removeBackup(postId);
+            else setBackup(bk);
           }
         }).catch(() => {
           if (!cancelled) setLoadError(true);
@@ -2107,22 +4378,50 @@
         return () => { cancelled = true; };
       }, [postId]);
 
-      // dirty 시 이탈 가드
+      // 백업 기록 (dirty 일 때만, 1초 디바운스)
+      const backupTimerRef = React.useRef(null);
+      const quotaWarnedRef = React.useRef(false);
+      const writeBackup = (p) => {
+        try {
+          localStorage.setItem(BACKUP_PREFIX + backupKey(), JSON.stringify({
+            savedAt: Date.now(), baseUpdatedAt: baseUpdatedAtRef.current, post: serializePost(p),
+          }));
+        } catch (e) {
+          if (!quotaWarnedRef.current) {
+            quotaWarnedRef.current = true;
+            toast.warning("로컬 백업 실패", "브라우저 저장 공간이 부족합니다. 자주 저장해 주세요.");
+          }
+        }
+      };
+      const backupPendingRef = React.useRef(false); // 복원 배너가 떠 있는 동안 기존 사본 보존
+      backupPendingRef.current = !!backup;
       React.useEffect(() => {
-        if (!dirty) return;
+        if (!state.dirty || !state.post || backup) return;
+        backupTimerRef.current = setTimeout(() => {
+          backupTimerRef.current = null;
+          if (stateRef.current.dirty) writeBackup(stateRef.current.post);
+        }, 1000);
+        return () => { if (backupTimerRef.current) clearTimeout(backupTimerRef.current); };
+      }, [state.rev, state.dirty, backup]);
+
+      // 이탈 가드 + 동기 백업 (§7-4)
+      React.useEffect(() => {
         const handler = (e) => {
+          const st = stateRef.current;
+          if (!st.post) return;
+          if (!st.dirty && pendingRef.current.size === 0) return;
+          let blocks = st.post.blocks;
+          pendingRef.current.forEach(p => { blocks = p.apply(blocks); });
+          if (!backupPendingRef.current) writeBackup({ ...st.post, blocks });
           e.preventDefault();
-          e.returnValue = '';
+          e.returnValue = "";
+          return "";
         };
         window.addEventListener("beforeunload", handler);
         return () => window.removeEventListener("beforeunload", handler);
-      }, [dirty]);
+      }, []);
 
-      const mutate = (updater) => {
-        setPost(prev => updater(prev));
-        setDirty(true);
-      };
-      const setMeta = (patch) => mutate(prev => ({ ...prev, ...patch }));
+      const setMeta = (patch) => dispatch({ type: "META", patch });
 
       const handleCoverFile = async (file) => {
         if (!file || coverUploading) return;
@@ -2137,54 +4436,111 @@
         }
       };
 
-      // setSaving은 비동기 반영이라 빠른 더블클릭 시 중복 POST 가능 — ref로 동기 가드
+      // 저장 — flush 후 다음 tick 에 최신 state 로 (§7-2/3)
       const savingRef = React.useRef(false);
       const doSave = (publish) => {
-        if (savingRef.current) return;
-        if (!post.title || !post.title.trim()) {
-          toast.warning("저장 불가", "제목을 입력하세요.");
-          return;
-        }
-        const status = publish ? "published" : (post.status || "draft");
-        const body = {
-          title: post.title,
-          titleEmoji: post.titleEmoji || null,
-          subtitle: post.subtitle || "",
-          excerpt: post.excerpt || "",
-          coverImage: post.coverImage || null,
-          status,
-          featured: status === "published" ? featured : false,
-          blocks: post.blocks,
-        };
+        if (savingRef.current || !stateRef.current.post) return;
         savingRef.current = true;
-        setSaving(true);
-        const req = savedId
-          ? api("/api/posts/" + encodeURIComponent(savedId), { method: "PUT", json: body })
-          : api("/api/posts", { method: "POST", json: body });
-        req.then(({ ok, status: code, data }) => {
-          savingRef.current = false;
-          setSaving(false);
-          if (!ok) {
-            toast.error(
-              "저장 실패",
-              code === 401 ? "인증 실패 — 다시 로그인하세요 (?admin=1 재진입)" : (data.error || `HTTP ${code}`)
-            );
+        flushPending();
+        setTimeout(() => {
+          const st = stateRef.current;
+          const p = st.post;
+          if (!p.title || !p.title.trim()) {
+            savingRef.current = false;
+            setMetaOpen(true);
+            toast.warning("저장 불가", "제목을 입력하세요.");
             return;
           }
-          setSavedId(data.id);
-          setPost(prev => ({ ...prev, status: data.status, publishedAt: data.publishedAt }));
-          setDirty(false);
-          toast.success("저장 완료", "반영까지 최대 1분 소요 (KV 캐시 전파)");
-        }).catch(() => {
-          savingRef.current = false;
-          setSaving(false);
-          toast.error("저장 실패", "서버 연결 실패");
-        });
+          if (uploadsRef.current > 0 || p.blocks.some(b => b._uploading)) {
+            savingRef.current = false;
+            toast.warning("저장 대기", "이미지 업로드가 끝난 뒤 저장하세요.");
+            return;
+          }
+          const startRev = st.rev;
+          const status = publish ? "published" : (p.status || "draft");
+          const body = {
+            ...serializePost(p),
+            status,
+            featured: status === "published" ? featured : false,
+          };
+          const sid = savedIdRef.current;
+          setSaving(true);
+          const req = sid
+            ? api("/api/posts/" + encodeURIComponent(sid), { method: "PUT", json: body })
+            : api("/api/posts", { method: "POST", json: body });
+          req.then(({ ok, status: code, data }) => {
+            savingRef.current = false;
+            setSaving(false);
+            if (!ok) {
+              toast.error(
+                "저장 실패",
+                code === 401 ? "인증 실패 — 다시 로그인하세요 (?admin=1 재진입)" : (data.error || `HTTP ${code}`)
+              );
+              return;
+            }
+            const wasNew = !sid;
+            setSavedId(data.id);
+            savedIdRef.current = data.id;
+            baseUpdatedAtRef.current = data.updatedAt || baseUpdatedAtRef.current;
+            dispatch({ type: "SAVED", rev: startRev, status: data.status, publishedAt: data.publishedAt, updatedAt: data.updatedAt });
+            if (wasNew) {
+              removeBackup("new");
+              if (stateRef.current.rev !== startRev) writeBackup(stateRef.current.post); // 저장 중 입력분은 새 id 키로
+            }
+            if (stateRef.current.rev === startRev && pendingRef.current.size === 0) {
+              if (backupTimerRef.current) { clearTimeout(backupTimerRef.current); backupTimerRef.current = null; }
+              removeBackup(data.id);
+            }
+            setBackup(null);
+            toast.success("저장 완료", "반영까지 최대 1분 소요 (KV 캐시 전파)");
+          }).catch(() => {
+            savingRef.current = false;
+            setSaving(false);
+            toast.error("저장 실패", "서버 연결 실패");
+          });
+        }, 0);
       };
+      const doSaveRef = React.useRef(doSave);
+      doSaveRef.current = doSave;
+
+      // Ctrl/Cmd+S — 에디터 화면 어디서든
+      React.useEffect(() => {
+        const onKey = (e) => {
+          if (e.isComposing || e.keyCode === 229) return;
+          if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (e.key || "").toLowerCase() === "s") {
+            e.preventDefault();
+            doSaveRef.current(false);
+          }
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+      }, []);
 
       const handleExit = () => {
-        if (dirty && !window.confirm("저장하지 않은 변경이 있습니다. 나갈까요?")) return;
+        flushPending();
+        const st = stateRef.current;
+        if (st.dirty && !window.confirm("저장하지 않은 변경이 있습니다. 나갈까요?\n(이 브라우저에 로컬 사본이 남아 다음에 복원할 수 있습니다)")) return;
+        if (st.dirty && st.post && !backupPendingRef.current) writeBackup(st.post);
         onExit();
+      };
+
+      const restoreBackup = () => {
+        if (!backup) return;
+        flushPending();
+        const bp = backup.post;
+        dispatch({ type: "RESTORE_BACKUP", post: { ...bp, blocks: normalizeBlocks(bp.blocks.length ? bp.blocks : [createEmptyBlock("text")]) } });
+        setBackup(null);
+        toast.success("로컬 사본 복원", "확인 후 저장하세요. Ctrl+Z 로 되돌릴 수 있습니다.");
+      };
+      const discardBackup = () => {
+        removeBackup(backupKey());
+        setBackup(null);
+      };
+
+      const togglePreview = () => { flushPending(); setPreview(p => !p); };
+      const openHelp = () => {
+        setHelpOpen(true);
+        if (!helpSeen) { setHelpSeen(true); try { localStorage.setItem("kji_editor_help_seen", "1"); } catch (_) {} }
       };
 
       if (loadError) {
@@ -2217,13 +4573,16 @@
       }
 
       const isPublished = post.status === "published";
+      const serverNewer = backup && backup.baseUpdatedAt && post.updatedAt && new Date(post.updatedAt) > new Date(backup.baseUpdatedAt);
 
       return (
         <React.Fragment>
           <div className="editor-toolbar">
             <button className="exit" onClick={handleExit}>EXIT</button>
-            <span className={"status" + (dirty ? " dirty" : "")}>
-              {saving ? "SAVING..." : dirty ? "● UNSAVED" : savedId ? `[${post.status.toUpperCase()}] ${savedId}` : "[NEW]"}
+            <button className="icon" onClick={undo} disabled={!state.past.length} title="실행 취소 (Ctrl+Z)" aria-label="실행 취소">⟲</button>
+            <button className="icon" onClick={redo} disabled={!state.future.length} title="다시 실행 (Ctrl+Shift+Z)" aria-label="다시 실행">⟳</button>
+            <span className={"status" + (state.dirty ? " dirty" : "")}>
+              {saving ? "SAVING..." : state.dirty ? "● UNSAVED" : savedId ? `[${(post.status || "draft").toUpperCase()}] ${savedId}` : "[NEW]"}
             </span>
             <label
               className={"featured-toggle" + (isPublished ? "" : " disabled")}
@@ -2233,100 +4592,149 @@
                 type="checkbox"
                 checked={featured}
                 disabled={!isPublished}
-                onChange={(e) => { setFeatured(e.target.checked); setDirty(true); }}
+                onChange={(e) => { setFeatured(e.target.checked); dispatch({ type: "TOUCH" }); }}
               />
               FEATURED
             </label>
-            <button onClick={() => doSave(false)} disabled={saving}>SAVE</button>
+            <button onClick={togglePreview} className={preview ? "on" : ""} title="게시 화면 미리보기">{preview ? "EDIT" : "PREVIEW"}</button>
+            <button className={"icon" + (helpSeen ? "" : " pulse")} onClick={openHelp} title="단축키 · 사용법" aria-label="도움말">?</button>
+            <button onClick={() => doSave(false)} disabled={saving} title="저장 (Ctrl+S)">SAVE</button>
             <button onClick={() => doSave(true)} disabled={saving}>SAVE &amp; PUBLISH</button>
           </div>
 
-          <div className="os-window editor-meta">
-            <div className="os-header">
-              <span className="os-header-title">POST_META.SYS</span>
-              <div className="os-header-squares">
-                <div className="os-square y"></div>
-                <div className="os-square g"></div>
-                <div className="os-square r"></div>
-              </div>
+          {backup && (
+            <div className="bx-banner" role="alert">
+              <span>
+                저장 안 된 로컬 사본이 있습니다 ({fmtTime(backup.savedAt)}).
+                {serverNewer && <strong> 서버에 그 이후 저장된 버전이 있으니 확인 후 복원하세요.</strong>}
+              </span>
+              <button onClick={restoreBackup}>복원</button>
+              <button onClick={discardBackup}>버리기</button>
             </div>
-            <div className="os-body">
-              <label>제목 *</label>
-              <input
-                type="text"
-                value={post.title || ""}
-                onChange={(e) => setMeta({ title: e.target.value })}
-                placeholder="포스트 제목"
-              />
-              <label>제목 이모지 (선택)</label>
-              <input
-                type="text"
-                value={post.titleEmoji || ""}
-                onChange={(e) => setMeta({ titleEmoji: e.target.value || null })}
-                placeholder="🏝️"
-              />
-              <label>부제 (선택)</label>
-              <input
-                type="text"
-                value={post.subtitle || ""}
-                onChange={(e) => setMeta({ subtitle: e.target.value })}
-                placeholder="한 줄 부제"
-              />
-              <label>요약 (목록 카드에 표시)</label>
-              <textarea
-                rows={2}
-                value={post.excerpt || ""}
-                onChange={(e) => setMeta({ excerpt: e.target.value })}
-                placeholder="목록에서 보이는 짧은 요약"
-              />
-              <label>커버 이미지 (선택 — 목록 카드 상단)</label>
-              <input
-                type="text"
-                value={post.coverImage || ""}
-                onChange={(e) => setMeta({ coverImage: e.target.value || null })}
-                placeholder="Cloudinary URL 또는 아래 업로드"
-              />
-              <button
-                className="cover-upload-btn"
-                disabled={coverUploading}
-                onClick={() => coverFileRef.current && coverFileRef.current.click()}
-              >
-                {coverUploading ? "업로드 중..." : "📤 커버 이미지 업로드"}
-              </button>
-              <input
-                ref={coverFileRef}
-                type="file"
-                accept="image/*"
-                style={{ display: "none" }}
-                onChange={(e) => handleCoverFile(e.target.files && e.target.files[0])}
-              />
-              {post.coverImage && (
-                <div style={{ marginTop: 12 }}>
-                  <img src={post.coverImage} alt="" style={{ maxWidth: "100%", maxHeight: 180, borderRadius: 2 }} />
+          )}
+
+          {preview ? (
+            <div className="os-window">
+              <div className="os-header">
+                <span className="os-header-title">PREVIEW.LOG</span>
+                <div className="os-header-squares">
+                  <div className="os-square y"></div>
+                  <div className="os-square g"></div>
+                  <div className="os-square r"></div>
                 </div>
-              )}
-            </div>
-          </div>
-
-          <div className="os-window">
-            <div className="os-header">
-              <span className="os-header-title">POST_BODY.SYS</span>
-              <div className="os-header-squares">
-                <div className="os-square y"></div>
-                <div className="os-square g"></div>
-                <div className="os-square r"></div>
+              </div>
+              <div className="os-body">
+                <h2 className={post.subtitle ? "pixel-font text-xl md:text-2xl rpg-title flex items-center gap-3 flex-wrap" : "pixel-font text-xl md:text-2xl rpg-title"}>
+                  {post.titleEmoji && <span>{post.titleEmoji}</span>}
+                  <span>{post.title || "(제목 없음)"}</span>
+                </h2>
+                {post.subtitle && <p className="text-xl mb-2 text-blue-200 font-bold">{post.subtitle}</p>}
+                {stripForSave(post.blocks).map((b) => <Block key={b.id} block={b} />)}
               </div>
             </div>
-            <div className="os-body">
-              <PostBlocksEditor
-                blocks={post.blocks}
-                onBlocksChange={(fn) => mutate(prev => ({ ...prev, blocks: fn(prev.blocks) }))}
-                token={token}
-              />
-            </div>
-          </div>
+          ) : (
+            <React.Fragment>
+              <div className="os-window editor-meta">
+                <div className="os-header bx-meta-head" onClick={() => setMetaOpen(o => !o)} role="button" aria-expanded={metaOpen}>
+                  <span className="os-header-title">{metaOpen ? "▼" : "▶"} POST_META.SYS</span>
+                  {!metaOpen && <span className="bx-meta-summary">{post.titleEmoji ? post.titleEmoji + " " : ""}{post.title || "(제목 없음)"}</span>}
+                  <div className="os-header-squares">
+                    <div className="os-square y"></div>
+                    <div className="os-square g"></div>
+                    <div className="os-square r"></div>
+                  </div>
+                </div>
+                {metaOpen && (
+                  <div className="os-body">
+                    <label>제목 *</label>
+                    <input
+                      type="text"
+                      value={post.title || ""}
+                      onChange={(e) => setMeta({ title: e.target.value })}
+                      placeholder="포스트 제목"
+                    />
+                    <label>제목 이모지 (선택)</label>
+                    <input
+                      type="text"
+                      value={post.titleEmoji || ""}
+                      onChange={(e) => setMeta({ titleEmoji: e.target.value || null })}
+                      placeholder="🏝️"
+                    />
+                    <label>부제 (선택)</label>
+                    <input
+                      type="text"
+                      value={post.subtitle || ""}
+                      onChange={(e) => setMeta({ subtitle: e.target.value })}
+                      placeholder="한 줄 부제"
+                    />
+                    <label>요약 (목록 카드에 표시)</label>
+                    <textarea
+                      rows={2}
+                      value={post.excerpt || ""}
+                      onChange={(e) => setMeta({ excerpt: e.target.value })}
+                      placeholder="목록에서 보이는 짧은 요약"
+                    />
+                    <label>커버 이미지 (선택 — 목록 카드 상단)</label>
+                    <input
+                      type="text"
+                      value={post.coverImage || ""}
+                      onChange={(e) => setMeta({ coverImage: e.target.value || null })}
+                      placeholder="Cloudinary URL 또는 아래 업로드"
+                    />
+                    <button
+                      className="cover-upload-btn"
+                      disabled={coverUploading}
+                      onClick={() => coverFileRef.current && coverFileRef.current.click()}
+                    >
+                      {coverUploading ? "업로드 중..." : "📤 커버 이미지 업로드"}
+                    </button>
+                    <input
+                      ref={coverFileRef}
+                      type="file"
+                      accept="image/*"
+                      style={{ display: "none" }}
+                      onChange={(e) => handleCoverFile(e.target.files && e.target.files[0])}
+                    />
+                    {post.coverImage && (
+                      <div style={{ marginTop: 12 }}>
+                        <img src={post.coverImage} alt="" style={{ maxWidth: "100%", maxHeight: 180, borderRadius: 2 }} />
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
 
-          <FloatingRichTextToolbar />
+              <div className="os-window">
+                <div className="os-header">
+                  <span className="os-header-title">POST_BODY.SYS</span>
+                  <span className="bx-meta-summary">'/' 명령 · ⋮⋮ 드래그 · ? 도움말</span>
+                  <div className="os-header-squares">
+                    <div className="os-square y"></div>
+                    <div className="os-square g"></div>
+                    <div className="os-square r"></div>
+                  </div>
+                </div>
+                <div className="os-body">
+                  <BlockEditor
+                    blocks={post.blocks}
+                    apply={apply}
+                    flushPending={flushPending}
+                    scheduleCommit={scheduleCommit}
+                    hasPending={hasPending}
+                    registryRef={registryRef}
+                    pendingFocusRef={pendingFocusRef}
+                    uploadsRef={uploadsRef}
+                    restore={state.restore}
+                    token={token}
+                    toast={toast}
+                    undo={undo}
+                    redo={redo}
+                  />
+                </div>
+              </div>
+            </React.Fragment>
+          )}
+          {helpOpen && <ShortcutHelp onClose={() => setHelpOpen(false)} />}
         </React.Fragment>
       );
     }

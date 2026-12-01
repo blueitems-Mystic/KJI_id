@@ -295,6 +295,25 @@
     .btn-pixel:active { box-shadow: 0px 0px 0px rgba(0,0,0,1); transform: translate(4px, 4px); background-color: #111; }
 
     .yt-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; }
+    /* === v2 블록 렌더 (index.html / project.html 동일) === */
+    .post-quote { border-left: 4px solid var(--gold); padding: 2px 0 2px 16px; }
+    .post-callout { display: flex; gap: 12px; align-items: flex-start; background: var(--bg-deep); border: 2px solid var(--win-border); padding: 14px 16px; box-shadow: 3px 3px 0 var(--shadow-color); }
+    .post-callout-emoji { font-size: 1.35rem; line-height: 1.6; flex-shrink: 0; }
+    .post-callout-body { flex: 1; min-width: 0; }
+    .post-divider { border: none; border-top: 2px dashed var(--win-border); margin: 28px 0; }
+    .post-code { position: relative; background: var(--terminal-bg); border: 2px solid var(--win-border); box-shadow: 3px 3px 0 var(--shadow-color); }
+    .post-code pre { margin: 0; padding: 16px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; color: var(--terminal-green); font-family: Consolas, 'Courier New', 'Gowun Dodum', monospace; font-size: 0.92rem; line-height: 1.55; }
+    .post-code-lang { position: absolute; top: 4px; right: 8px; font-family: 'Press Start 2P', 'Gowun Dodum', sans-serif; font-size: 0.5rem; color: var(--terminal-green); opacity: 0.7; }
+    .post-toggle > summary { cursor: pointer; list-style: none; font-weight: bold; }
+    .post-toggle > summary::-webkit-details-marker { display: none; }
+    .post-toggle > summary::before { content: "▶"; display: inline-block; width: 1.4em; font-size: 0.75em; color: var(--gold); transition: transform 0.15s; }
+    .post-toggle[open] > summary::before { transform: rotate(90deg); }
+    .post-toggle-body { padding: 6px 0 0 1.4em; }
+    .todo-list .todo-item { display: flex; gap: 8px; align-items: flex-start; }
+    .todo-list .todo-box { color: var(--gold); flex-shrink: 0; }
+    .todo-list .todo-item.done .todo-text { text-decoration: line-through; opacity: 0.6; }
+    .text-gray-300 code, .text-gray-400 code { font-family: Consolas, 'Courier New', 'Gowun Dodum', monospace; font-size: 0.88em; background: var(--bg-deep); border: 1px solid var(--win-border); padding: 0 4px; border-radius: 2px; }
+    .text-gray-300 mark, .text-gray-400 mark { background: rgba(250, 204, 21, 0.45); color: inherit; padding: 0 2px; }
     .yt-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
     .video-card { background-color: var(--win-bg); border: 3px solid var(--win-border); box-shadow: 4px 4px 0 var(--shadow-color); overflow: hidden; transition: border-color 0.3s; }
     .video-card:hover { border-color: var(--win-highlight); }
@@ -1179,43 +1198,61 @@
       );
     }
 
-    // --- HTML sanitizer (리치 텍스트 블록용) ---
-    // 허용 태그: b, strong, i, em, a (href/target/rel)
-    // 그 외 태그/속성 모두 제거. XSS + TGL#1 회귀 방지.
+    // --- HTML sanitizer (리치 텍스트 블록용 — index.html / project.html 동일 코드) ---
+    // 허용: b strong i em u s code mark br a(href/target/rel). STRIKE·DEL→S, INS→U.
+    // 위험 태그는 내용째 제거, 블록 경계(div/p/li/h*)는 <br> 로, 그 외는 자식을 보존하는 unwrap.
     function sanitizeRichHtml(html) {
       if (!html) return "";
       const doc = new DOMParser().parseFromString(`<div>${html}</div>`, "text/html");
       const root = doc.body.firstChild;
-      const ALLOWED_TAGS = new Set(["B", "STRONG", "I", "EM", "A"]);
-      const ALLOWED_ATTRS = {
-        A: new Set(["href", "target", "rel"]),
-      };
+      if (!root) return "";
+      const ALLOWED_TAGS = new Set(["B", "STRONG", "I", "EM", "U", "S", "CODE", "MARK", "BR", "A"]);
+      const RENAME = { STRIKE: "S", DEL: "S", INS: "U" };
+      const DROP = new Set(["SCRIPT", "STYLE", "TEMPLATE", "IFRAME", "OBJECT", "EMBED", "NOSCRIPT", "SVG", "MATH", "HEAD", "TITLE", "META", "LINK", "IMG", "VIDEO", "AUDIO", "CANVAS", "INPUT", "TEXTAREA", "SELECT", "BUTTON", "FORM"]);
+      const BLOCKISH = new Set(["DIV", "P", "LI", "H1", "H2", "H3", "H4", "H5", "H6", "BLOCKQUOTE", "PRE", "TR", "UL", "OL", "TABLE", "SECTION", "ARTICLE", "HEADER", "FOOTER"]);
+      const ALLOWED_ATTRS = { A: new Set(["href", "target", "rel"]) };
+
+      function hasContentBefore(node) {
+        let p = node.previousSibling;
+        while (p) {
+          if (p.nodeType === Node.TEXT_NODE ? p.textContent.length > 0 : true) return true;
+          p = p.previousSibling;
+        }
+        return false;
+      }
 
       function walk(node) {
-        const children = Array.from(node.childNodes);
-        for (const child of children) {
-          if (child.nodeType === Node.TEXT_NODE) continue;
-          if (child.nodeType !== Node.ELEMENT_NODE) {
-            child.remove();
-            continue;
+        let child = node.firstChild;
+        while (child) {
+          const next = child.nextSibling;
+          if (child.nodeType === Node.TEXT_NODE) { child = next; continue; }
+          if (child.nodeType !== Node.ELEMENT_NODE) { child.remove(); child = next; continue; }
+          let tag = child.tagName.toUpperCase();
+          if (DROP.has(tag)) { child.remove(); child = next; continue; }
+          if (RENAME[tag]) {
+            const repl = doc.createElement(RENAME[tag]);
+            while (child.firstChild) repl.appendChild(child.firstChild);
+            child.replaceWith(repl);
+            child = repl;
+            tag = repl.tagName;
           }
-          const tag = child.tagName;
           if (!ALLOWED_TAGS.has(tag)) {
-            // 태그 제거하되 자식 텍스트는 보존 (unwrap)
-            const textContent = document.createTextNode(child.textContent);
-            child.replaceWith(textContent);
+            // 진짜 unwrap — 자식 보존 후 자식도 재검사
+            const first = child.firstChild;
+            if (BLOCKISH.has(tag) && hasContentBefore(child)) {
+              node.insertBefore(doc.createElement("br"), child);
+            }
+            while (child.firstChild) node.insertBefore(child.firstChild, child);
+            child.remove();
+            child = first || next;
             continue;
           }
-          // 속성 화이트리스트
           const allowedAttrs = ALLOWED_ATTRS[tag] || new Set();
           for (const attr of Array.from(child.attributes)) {
-            if (!allowedAttrs.has(attr.name.toLowerCase())) {
-              child.removeAttribute(attr.name);
-            }
+            if (!allowedAttrs.has(attr.name.toLowerCase())) child.removeAttribute(attr.name);
           }
-          // href 는 허용 스킴 화이트리스트 (http/https/mailto/tel/fragment/상대경로)
-          // 제어문자·공백 제거 후 검사 → `java\tscript:` 등 우회 차단
           if (tag === "A") {
+            // href 스킴 화이트리스트 (제어문자·공백 제거 후 판정 — `java\tscript:` 우회 차단)
             const rawHref = child.getAttribute("href") || "";
             const cleaned = rawHref.replace(/[\u0000-\u001F\u007F\s]/g, "");
             let safe = false;
@@ -1227,20 +1264,21 @@
             } else if (!cleaned.startsWith("//")) {
               safe = true; // 상대 경로 (protocol-relative //evil.com 차단)
             }
-            if (!safe) {
-              child.removeAttribute("href");
-            }
-            // 외부 링크는 rel 보강
-            if (child.getAttribute("target") === "_blank") {
-              child.setAttribute("rel", "noopener noreferrer");
-            }
+            if (!safe) child.removeAttribute("href");
+            if (child.getAttribute("target") === "_blank") child.setAttribute("rel", "noopener noreferrer");
+            else child.removeAttribute("target");
           }
           walk(child);
+          child = next;
         }
       }
 
       walk(root);
-      return root.innerHTML;
+      let out = root.innerHTML;
+      out = out.replace(/(<br>\s*){3,}/gi, "<br><br>");
+      out = out.replace(/^(\s*<br>)+/i, "");
+      out = out.replace(/(<br>\s*)+$/i, "");
+      return out;
     }
 
     // href 스킴 화이트리스트 — sanitizer 의 A 태그 분기와 동일 규칙을 scalar href 필드에 적용
@@ -1260,6 +1298,8 @@
     }
 
     // --- SVG 아이콘 프리셋 (커스텀 업로드 금지 — path 문자열 화이트리스트) ---
+    // 메인 USER_PROFILE Inventory 밑 고정 버튼 — 컨셉아트 허브(works/)
+    const CONCEPT_PORTFOLIO_BUTTON = { icon: "palette", label: "Concept Portfolio", href: "works/", target: "_self" };
     const ICON_PATHS = {
       artstation: "M0 17.723l2.027 3.505h.001a2.424 2.424 0 0 0 2.164 1.333h13.457l-2.792-4.838H0zm24 .025c0-.484-.143-.935-.388-1.314L15.728 2.728a2.424 2.424 0 0 0-2.142-1.289H9.419L21.598 22.54l1.92-3.325c.378-.637.482-.919.482-1.467zm-11.129-3.462L7.428 4.858l-5.444 9.428h10.887z",
       gallery: "M22 16V4c0-1.1-.9-2-2-2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2zm-11-4l2.03 2.71L16 11l4 5H8l3-4zM2 6v14c0 1.1.9 2 2 2h14v-2H4V6H2z",
@@ -1268,6 +1308,7 @@
       mail: "M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z",
       phone: "M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z",
       instagram: "M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z",
+      palette: "M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10c1.38 0 2.5-1.12 2.5-2.5 0-.61-.23-1.2-.64-1.67-.08-.1-.13-.21-.13-.33 0-.28.22-.5.5-.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9zm5.5 11c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm-3-4c-.83 0-1.5-.67-1.5-1.5S13.67 6 14.5 6s1.5.67 1.5 1.5S15.33 9 14.5 9zM5 11.5C5 10.67 5.67 10 6.5 10S8 10.67 8 11.5 7.33 13 6.5 13 5 12.33 5 11.5zm6-4c0 .83-.67 1.5-1.5 1.5S8 8.33 8 7.5 8.67 6 9.5 6s1.5.67 1.5 1.5z",
       link: "M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z",
     };
 
@@ -1283,7 +1324,18 @@
 
     // --- Block renderers (7 types, read-only) ---
 
+    // --- 빈 리치 텍스트 판정 (<br>, &nbsp;, ZWSP 만 있으면 빈 값) ---
+    function isBlankHtml(html) {
+      if (!html) return true;
+      return String(html)
+        .replace(/<br\s*\/?>/gi, "")
+        .replace(/&nbsp;| |​/g, "")
+        .replace(/<[^>]*>/g, "")
+        .trim() === "";
+    }
+
     function TextBlock({ block }) {
+      if (isBlankHtml(block.html)) return null; // 빈 문단은 그리지 않음
       const safeHtml = sanitizeRichHtml(block.html);
       return (
         <p
@@ -1294,10 +1346,13 @@
     }
 
     function HeadingBlock({ block }) {
-      const sizeClass = block.level === 2
+      const level = block.level === 2 ? 2 : block.level === 4 ? 4 : 3;
+      const sizeClass = level === 2
         ? "pixel-font text-xl md:text-2xl rpg-title"
-        : "pixel-font text-lg text-yellow-300 mt-6 mb-2";
-      const Tag = block.level === 2 ? "h2" : "h3";
+        : level === 4
+          ? "pixel-font text-base text-yellow-300 mt-5 mb-2"
+          : "pixel-font text-lg text-yellow-300 mt-6 mb-2";
+      const Tag = level === 2 ? "h2" : level === 4 ? "h4" : "h3";
       return (
         <Tag className={sizeClass}>
           {block.emoji && <span>{block.emoji} </span>}
@@ -1307,13 +1362,15 @@
     }
 
     function ListBlock({ block }) {
-      const listClass = block.style === "decimal" ? "list-decimal" : "list-disc";
+      const isTodo = block.style === "todo";
+      const listClass = block.style === "decimal" ? "list-decimal" : isTodo ? "list-none todo-list" : "list-disc";
       const mb = block.marginBottom || "mb-6";
       const spaceY = block.spaceY !== undefined ? block.spaceY : "space-y-2";
-      const ulClass = `${listClass} pl-6 ${mb} ${spaceY} text-lg text-gray-300`.replace(/\s+/g, " ").trim();
+      const ulClass = `${listClass} ${isTodo ? "pl-1" : "pl-6"} ${mb} ${spaceY} text-lg text-gray-300`.replace(/\s+/g, " ").trim();
+      const Tag = block.style === "decimal" ? "ol" : "ul";
       return (
-        <ul className={ulClass}>
-          {block.items.map((item, i) => {
+        <Tag className={ulClass}>
+          {(block.items || []).map((item, i) => {
             if (item.note) {
               const noteHtml = sanitizeRichHtml(item.text || "");
               return (
@@ -1326,6 +1383,17 @@
             }
             const strongHtml = sanitizeRichHtml(item.strong || "");
             const textHtml = sanitizeRichHtml(item.text || "");
+            if (isTodo) {
+              return (
+                <li key={i} className={"todo-item" + (item.checked ? " done" : "")}>
+                  <span className="todo-box" aria-hidden="true">{item.checked ? "☑" : "☐"}</span>
+                  <span className="todo-text">
+                    {item.strong && <strong className="text-white" dangerouslySetInnerHTML={{ __html: strongHtml }} />}
+                    <span dangerouslySetInnerHTML={{ __html: textHtml }} />
+                  </span>
+                </li>
+              );
+            }
             return (
               <li key={i}>
                 {item.strong && (
@@ -1338,7 +1406,58 @@
               </li>
             );
           })}
-        </ul>
+        </Tag>
+      );
+    }
+
+    // --- v2 신규 블록 (quote / callout / divider / code / toggle) ---
+    // XSS 경계: html 필드는 sanitizeRichHtml 경유, emoji·lang·text 는 텍스트 노드로만.
+    function QuoteBlock({ block }) {
+      return (
+        <blockquote
+          className="post-quote mb-6 text-lg leading-relaxed text-gray-300"
+          dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(block.html) }}
+        />
+      );
+    }
+
+    function CalloutBlock({ block }) {
+      return (
+        <div className="post-callout mb-6">
+          <span className="post-callout-emoji">{block.emoji || "💡"}</span>
+          <div
+            className="post-callout-body text-lg leading-relaxed text-gray-300"
+            dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(block.html) }}
+          />
+        </div>
+      );
+    }
+
+    function DividerBlock() {
+      return <hr className="post-divider" />;
+    }
+
+    function CodeBlock({ block }) {
+      return (
+        <div className="post-code mb-6">
+          {block.lang && <span className="post-code-lang">{block.lang}</span>}
+          <pre><code>{block.text || ""}</code></pre>
+        </div>
+      );
+    }
+
+    function ToggleBlock({ block }) {
+      return (
+        <details className="post-toggle mb-6">
+          <summary
+            className="text-lg text-gray-300"
+            dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(block.summary) || "&nbsp;" }}
+          />
+          <div
+            className="post-toggle-body text-lg leading-relaxed text-gray-300"
+            dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(block.html) }}
+          />
+        </details>
       );
     }
 
@@ -1486,6 +1605,11 @@
         case "youtube":  return <YoutubeBlock block={block} />;
         case "button":   return <ButtonBlock block={block} />;
         case "cardgrid": return <CardGridBlock block={block} />;
+        case "quote":    return <QuoteBlock block={block} />;
+        case "callout":  return <CalloutBlock block={block} />;
+        case "divider":  return <DividerBlock block={block} />;
+        case "code":     return <CodeBlock block={block} />;
+        case "toggle":   return <ToggleBlock block={block} />;
         default:
           console.warn("Unknown block type:", block.type);
           return null;
@@ -2155,7 +2279,6 @@
               <a href="#mysticisland" className="hover:text-yellow-400">SYSTEM</a>
               <a href="#experiences" className="hover:text-yellow-400">LOGS</a>
               <a href="project.html" className="hover:text-yellow-400">PROJECT</a>
-              <a href="works/" className="text-yellow-400 hover:text-white">WORKS</a>
             </nav>
             <button
               className="pwr-btn-top theme-toggle pixel-font"
@@ -2212,6 +2335,10 @@
                     {profile.inventory.map((inv, i) => (
                       <ButtonBlock key={i} block={inv} />
                     ))}
+                  </div>
+                  {/* 컨셉아트 허브 — KV 콘텐츠와 무관한 고정 버튼 (구 상단바 WORKS 메뉴) */}
+                  <div className="mt-6">
+                    <ButtonBlock block={CONCEPT_PORTFOLIO_BUTTON} />
                   </div>
                 </div>
               </div>
@@ -3958,6 +4085,9 @@
                   </div>
                 ))}
                 <button className="profile-edit-add" onClick={addInv}>+ Inventory 항목 추가</button>
+                <div className="mt-6" style={{ opacity: 0.6 }} title="고정 버튼 — 코드에서 관리 (편집 불가)">
+                  <ButtonBlock block={CONCEPT_PORTFOLIO_BUTTON} />
+                </div>
               </div>
             </div>
           </div>
